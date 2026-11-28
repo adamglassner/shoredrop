@@ -51,7 +51,7 @@ const CredentialStoreName = "Windows Credential Manager"
 func (winCredStore) Set(target, user, secret string) error {
 	t, _ := syscall.UTF16PtrFromString(target)
 	u, _ := syscall.UTF16PtrFromString(user)
-	c, _ := syscall.UTF16PtrFromString("Saved by ShoreDrop")
+	c, _ := syscall.UTF16PtrFromString("Saved by PortHawk")
 	blob := utf16.Encode([]rune(secret))
 	var bp *byte
 	if len(blob) > 0 {

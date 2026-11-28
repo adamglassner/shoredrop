@@ -1,26 +1,28 @@
-# ShoreDrop 1.0.1
+# PortHawk 1.1.0
+
+*Formerly ShoreDrop. Installing PortHawk 1.1.0 replaces an existing ShoreDrop install and keeps its settings, sites and saved passwords.*
 
 A modern FTP, FTPS and SFTP client for Windows and macOS (Apple Silicon) with a
 dual-pane browser, transfer queue, site manager, synchronized browsing and full
 light/dark themes.
 
-ShoreDrop is a native application written in Go with **no third-party
+PortHawk is a native application written in Go with **no third-party
 dependencies**: the SSH/SFTP and FTP/FTPS protocol code, the UI toolkit, the icon
 and the installer are all in this repository. On Windows it is a single
-self-contained `ShoreDrop.exe` (Win32 + GDI+); on macOS it is `ShoreDrop.app`
+self-contained `PortHawk.exe` (Win32 + GDI+); on macOS it is `PortHawk.app`
 (AppKit, Core Graphics and Core Text). Users don't need Python, Node, .NET or
 anything else installed.
 
 ## Install on Windows
 
-1. Run **ShoreDrop-Setup.exe**.
-2. Keep the default location (`%LOCALAPPDATA%\Programs\ShoreDrop`) or choose another, and click **Install**.
-   No administrator rights are needed; ShoreDrop installs for the current user.
-3. Start ShoreDrop from the Start menu or the desktop shortcut.
+1. Run **PortHawk-Setup.exe**.
+2. Keep the default location (`%LOCALAPPDATA%\Programs\PortHawk`) or choose another, and click **Install**.
+   No administrator rights are needed; PortHawk installs for the current user.
+3. Start PortHawk from the Start menu or the desktop shortcut.
 
-Uninstall from **Settings › Apps › Installed apps › ShoreDrop › Uninstall** (or run
-`Uninstall ShoreDrop.exe` in the install folder). Silent install/uninstall:
-`ShoreDrop-Setup.exe /S` and `"Uninstall ShoreDrop.exe" /uninstall /S`.
+Uninstall from **Settings › Apps › Installed apps › PortHawk › Uninstall** (or run
+`Uninstall PortHawk.exe` in the install folder). Silent install/uninstall:
+`PortHawk-Setup.exe /S` and `"Uninstall PortHawk.exe" /uninstall /S`.
 
 Because the exe isn't code-signed, Windows SmartScreen may show "Windows protected
 your PC" the first time; click **More info › Run anyway**. (Signing with a code-signing
@@ -28,18 +30,18 @@ certificate removes this; see below.)
 
 ## Install on macOS (Apple Silicon, macOS 11 Big Sur or later)
 
-1. Unzip **ShoreDrop-1.0.1-macOS-arm64.zip** and drag **ShoreDrop.app** into **Applications**.
+1. Unzip **PortHawk-1.1.0-macOS-arm64.zip** and drag **PortHawk.app** into **Applications**.
 2. The app is ad-hoc signed, not notarized by Apple, so the first launch is blocked.
    Allow it once, either way:
-   - **System Settings › Privacy & Security**, scroll down to "ShoreDrop was blocked…"
+   - **System Settings › Privacy & Security**, scroll down to "PortHawk was blocked…"
      and click **Open Anyway** (on macOS 14 or earlier you can also right-click the app
      and choose **Open**), or
-   - in Terminal: `xattr -dr com.apple.quarantine /Applications/ShoreDrop.app`
+   - in Terminal: `xattr -dr com.apple.quarantine /Applications/PortHawk.app`
      (use this one if macOS says the app "is damaged").
-3. Saved site passwords go to your login Keychain. The first time ShoreDrop reads one,
+3. Saved site passwords go to your login Keychain. The first time PortHawk reads one,
    macOS may ask to allow access — choose **Always Allow**.
 
-Settings live in `~/Library/Application Support/ShoreDrop`. To uninstall, drag the app to
+Settings live in `~/Library/Application Support/PortHawk`. To uninstall, drag the app to
 the Trash (and delete that folder to remove settings).
 
 ## Build on Windows
@@ -52,13 +54,13 @@ the Trash (and delete that folder to remove settings).
    ```
 
 3. The results are in `build\`:
-   - `ShoreDrop.exe` — the app (portable; runs from anywhere)
-   - `ShoreDrop-Setup.exe` — the installer (contains ShoreDrop.exe)
+   - `PortHawk.exe` — the app (portable; runs from anywhere)
+   - `PortHawk-Setup.exe` — the installer (contains PortHawk.exe)
 
 To build from Linux or macOS instead, run `./build.sh` (same outputs).
 
-Optional code signing: `signtool sign /fd SHA256 /a /tr http://timestamp.digicert.com /td SHA256 build\ShoreDrop.exe`
-before building the installer, then sign `build\ShoreDrop-Setup.exe` as well.
+Optional code signing: `signtool sign /fd SHA256 /a /tr http://timestamp.digicert.com /td SHA256 build\PortHawk.exe`
+before building the installer, then sign `build\PortHawk-Setup.exe` as well.
 
 ## Build for macOS
 
@@ -69,8 +71,8 @@ On a Mac (Apple Silicon) with Go 1.24+ and the Xcode Command Line Tools
 ./build-mac.sh
 ```
 
-This writes `build/mac/ShoreDrop.app` (ad-hoc signed with `codesign`) and
-`build/ShoreDrop-1.0.1-macOS-arm64.zip`.
+This writes `build/mac/PortHawk.app` (ad-hoc signed with `codesign`) and
+`build/PortHawk-1.1.0-macOS-arm64.zip`.
 
 The same script cross-compiles from Linux with clang/lld and a macOS SDK:
 `MACOS_SDK=/path/to/MacOSX14.5.sdk ./build-mac.sh` (it signs with
@@ -78,7 +80,7 @@ The same script cross-compiles from Linux with clang/lld and a macOS SDK:
 
 To ship without the Gatekeeper prompt, sign with a Developer ID certificate and
 notarize, for example `codesign --deep --options runtime --sign "Developer ID Application: …"`
-followed by `xcrun notarytool submit … --wait` and `xcrun stapler staple ShoreDrop.app`.
+followed by `xcrun notarytool submit … --wait` and `xcrun stapler staple PortHawk.app`.
 
 ## Features
 
@@ -104,11 +106,11 @@ followed by `xcrun notarytool submit … --wait` and `xcrun stapler staple Shore
 - **Light, dark and Follow System** themes (menu, Settings, Ctrl+T), remembered between runs;
   every text colour is checked for WCAG AA contrast in `internal/ui/theme_test.go`.
 - **Security:** saved passwords go to Windows Credential Manager or the macOS Keychain
-  (target / service `ShoreDrop/site/<id>`), never to a file. SSH host keys and FTPS certificates are verified
+  (target / service `PortHawk/site/<id>`), never to a file. SSH host keys and FTPS certificates are verified
   and remembered, with warnings if they change. Plain FTP shows an "unencrypted" warning
   with a one-click switch to FTPS.
 
-Settings live in `%APPDATA%\ShoreDrop` on Windows and `~/Library/Application Support/ShoreDrop`
+Settings live in `%APPDATA%\PortHawk` on Windows and `~/Library/Application Support/PortHawk`
 on macOS (`settings.json`, `sites.json`, `trust.json`).
 
 On macOS the menus are in the menu bar, the window has the standard traffic-light
@@ -155,14 +157,14 @@ python3 testsrv/ftpd.py 2121 2990 testsrv/froot ftp.crt ftp.key & # FTP/FTPS ser
 SD_SSH_PORT=2222 SD_KEYDIR=testsrv/keys SD_FTP_PORT=2121 SD_FTPS_IMPLICIT_PORT=2990 go test ./internal/...
 ```
 
-`tools/testftpd` is a small FTP/FTPS server (127.0.0.1 only) for trying ShoreDrop on Windows:
+`tools/testftpd` is a small FTP/FTPS server (127.0.0.1 only) for trying PortHawk on Windows:
 `testftpd.exe -port 2121` then connect to `ftps://127.0.0.1:2121` as `sdtest` / `sdtest-2026`.
 
 ## Layout
 
 ```
-cmd/shoredrop   app entry point (+ generated .syso resources)
-cmd/setup       installer entry point (embeds payload/ShoreDrop.exe)
+cmd/porthawk   app entry point (+ generated .syso resources)
+cmd/setup       installer entry point (embeds payload/PortHawk.exe)
 internal/sshc   SSH-2 client      internal/sftp  SFTP v3 client
 internal/ftpc   FTP/FTPS client   internal/remote  common FS interface
 internal/core   settings, sites, credentials, transfer queue, log
@@ -171,7 +173,7 @@ internal/ui     UI toolkit, windows, dialogs (shared), with *_windows.go (Win32/
 internal/logo   logo geometry + icon rasterizer
 tools/mkres     icon/manifest/version-info resource generator
 tools/mkicns    macOS app icon (.icns) generator
-tools/macapp    assembles and zips ShoreDrop.app
+tools/macapp    assembles and zips PortHawk.app
 tools/testftpd  local FTP/FTPS test server
 testsrv         integration-test servers (Python)
 ```

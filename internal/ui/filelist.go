@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"shoredrop/internal/core"
+	"porthawk/internal/core"
 )
 
 // Sync comparison badges.

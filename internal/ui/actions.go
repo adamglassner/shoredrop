@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"shoredrop/internal/core"
-	"shoredrop/internal/remote"
+	"porthawk/internal/core"
+	"porthawk/internal/remote"
 )
 
 // ---------------------------------------------------------------- transfers

@@ -3,7 +3,7 @@
 package ui
 
 import (
-	"shoredrop/internal/core"
+	"porthawk/internal/core"
 	"syscall"
 	"time"
 	"unsafe"

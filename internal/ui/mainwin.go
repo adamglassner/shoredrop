@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"shoredrop/internal/core"
-	"shoredrop/internal/remote"
+	"porthawk/internal/core"
+	"porthawk/internal/remote"
 )
 
 // Status kinds for the status bar.
@@ -29,7 +29,7 @@ type menuDef struct {
 	rect  Rect
 }
 
-// MainWindow is the ShoreDrop main window.
+// MainWindow is the PortHawk main window.
 type MainWindow struct {
 	app   *App
 	w     *Window
@@ -212,7 +212,7 @@ func newMainWindow(a *App, s *core.Settings) *MainWindow {
 	}
 
 	ws := s.Window
-	w := a.newWindow(winOpts{title: "ShoreDrop", w: max(ws.W, 1000), h: max(ws.H, 680)})
+	w := a.newWindow(winOpts{title: "PortHawk", w: max(ws.W, 1000), h: max(ws.H, 680)})
 	m.w = w
 	a.main = w
 	w.MinW, w.MinH = 980, 640
@@ -344,7 +344,7 @@ func newMainWindow(a *App, s *core.Settings) *MainWindow {
 	a.ThemeChanged = append(a.ThemeChanged, func() { m.updateThemeIcon(); w.Invalidate() })
 	m.updateThemeIcon()
 	m.setStatus(stIdle, "Not connected")
-	m.log.Add(core.LogInfo, "ShoreDrop %s started", core.AppVersion)
+	m.log.Add(core.LogInfo, "PortHawk %s started", core.AppVersion)
 
 	startDir := s.LastLocalDir
 	if startDir == "" {
@@ -641,7 +641,7 @@ func (m *MainWindow) paintStatus(c *Canvas) {
 	}
 	st := m.q.Stats()
 	right := r.W - S(16)
-	ver := "ShoreDrop v" + core.AppVersion
+	ver := "PortHawk v" + core.AppVersion
 	vw := w.F.Small.Measure(ver)
 	c.Text(ver, w.F.Small, p.Text3, Rect{right - vw, r.Y, vw, r.H}, AlignLeft)
 	right -= vw + S(18)
@@ -841,7 +841,7 @@ func (m *MainWindow) helpMenu() []MenuItem {
 		{Label: "Keyboard Shortcuts", Shortcut: "F1", Icon: icInfo, Action: m.showShortcuts},
 		{Label: "Open Settings Folder", Icon: icFolder, Action: func() { shellOpen(core.ConfigDir()) }},
 		Sep,
-		{Label: "About ShoreDrop", Icon: icInfo, Action: func() { m.app.About(m.w) }},
+		{Label: "About PortHawk", Icon: icInfo, Action: func() { m.app.About(m.w) }},
 	}
 }
 
@@ -1064,7 +1064,7 @@ func (m *MainWindow) refreshAll() {
 func (m *MainWindow) onClose() bool {
 	st := m.q.Stats()
 	if st.Active > 0 || st.Queued > 0 {
-		if !m.app.Confirm(m.w, "Transfers are still running", fmt.Sprintf("%d transfer(s) are active or queued. Quit ShoreDrop and stop them?", st.Active+st.Queued), "Quit", true) {
+		if !m.app.Confirm(m.w, "Transfers are still running", fmt.Sprintf("%d transfer(s) are active or queued. Quit PortHawk and stop them?", st.Active+st.Queued), "Quit", true) {
 			return false
 		}
 		m.q.CancelAll()
@@ -1075,7 +1075,7 @@ func (m *MainWindow) onClose() bool {
 	}
 	// Every preference is saved the moment it changes; on exit only the
 	// window layout is written, merged into what is on disk, so a second
-	// ShoreDrop window closing later can't undo changes made in another.
+	// PortHawk window closing later can't undo changes made in another.
 	disk := core.LoadSettings()
 	disk.Window = m.S.Window
 	disk.LastLocalDir = m.S.LastLocalDir

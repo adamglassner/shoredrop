@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"strings"
 
-	"shoredrop/internal/core"
-	"shoredrop/internal/remote"
+	"porthawk/internal/core"
+	"porthawk/internal/remote"
 )
 
 // NavList is a vertical list of sections with icons.
@@ -107,10 +107,10 @@ type settingRow struct {
 
 func (m *MainWindow) openSettings() {
 	sd := &settingsDlg{m: m, s: *m.S}
-	d := m.app.newDialog(m.w, "ShoreDrop Settings", 900, 700, true)
+	d := m.app.newDialog(m.w, "PortHawk Settings", 900, 700, true)
 	sd.d = d
 	w := d.Window
-	d.FooterText = "ShoreDrop v" + core.AppVersion
+	d.FooterText = "PortHawk v" + core.AppVersion
 	sd.nav = &NavList{Base: Base{W: w}, Items: []string{"General", "Connection", "Transfers", "Appearance", "Security", "About"},
 		Icons: []rune{icSettings, icPlug, icTransfer, icPalette, icShield, icInfo}, hover: -1}
 	sd.nav.OnChange = func(int) { sd.layout(d.BodyRect()) }
@@ -152,7 +152,7 @@ func (m *MainWindow) openSettings() {
 	sd.confirm = NewToggle(w, sd.s.ConfirmDelete, func(v bool) { sd.s.ConfirmDelete = v })
 	sd.hidden = NewToggle(w, sd.s.ShowHidden, func(v bool) { sd.s.ShowHidden = v })
 	sd.forgetKeys = NewButton(w, "Forget saved server keys and certificates", BtnSecondary, func() {
-		if m.app.Confirm(w, "Forget trusted servers?", "ShoreDrop will ask you to confirm each server's identity again on the next connection.", "Forget", true) {
+		if m.app.Confirm(w, "Forget trusted servers?", "PortHawk will ask you to confirm each server's identity again on the next connection.", "Forget", true) {
 			m.trust.HostKeys = map[string]string{}
 			m.trust.Certs = map[string]string{}
 			m.trust.Save()
@@ -356,7 +356,7 @@ func (sd *settingsDlg) paint(c *Canvas, body Rect) {
 			c.FillRound(r, c.S(10), pal.Window)
 			c.StrokeRound(r, c.S(10), ifc(sd.s.Theme == []string{"light", "dark"}[i], p.Accent, p.Border), c.S(2))
 			drawLogo(c, r.X+S(14), r.Y+S(12), S(26), pal.Logo)
-			c.Text("ShoreDrop", d.F.BodyBold, pal.TitleText, Rect{r.X + S(48), r.Y + S(10), S(120), S(30)}, AlignLeft)
+			c.Text("PortHawk", d.F.BodyBold, pal.TitleText, Rect{r.X + S(48), r.Y + S(10), S(120), S(30)}, AlignLeft)
 			card := Rect{r.X + S(12), r.Y + S(50), r.W - S(24), S(104)}
 			c.FillRound(card, c.S(8), pal.Surface)
 			c.StrokeRound(card, c.S(8), pal.Border, 1)
@@ -371,13 +371,13 @@ func (sd *settingsDlg) paint(c *Canvas, body Rect) {
 			c.Text([]string{"Light", "Dark"}[i], d.F.SmallSemi, p.Text2, Rect{r.X, r.Y + r.H + S(6), r.W, S(20)}, AlignCenter)
 		}
 	case 4:
-		c.TextWrap("Saved site passwords are stored in "+core.CredentialStoreName+" — never in ShoreDrop's settings files. "+
-			"SSH host keys and accepted FTPS certificates are remembered so ShoreDrop can warn you if a server's identity changes.",
+		c.TextWrap("Saved site passwords are stored in "+core.CredentialStoreName+" — never in PortHawk's settings files. "+
+			"SSH host keys and accepted FTPS certificates are remembered so PortHawk can warn you if a server's identity changes.",
 			d.F.Body, p.Text2, Rect{x0, body.Y + S(150), rw, S(80)})
 	case 5:
 		ls := S(72)
 		drawLogo(c, x0, body.Y+S(80), ls, p.Logo)
-		c.Text("ShoreDrop", d.F.Brand, p.TitleText, Rect{x0 + ls + S(18), body.Y + S(80), S(300), S(50)}, AlignLeft)
+		c.Text("PortHawk", d.F.Brand, p.TitleText, Rect{x0 + ls + S(18), body.Y + S(80), S(300), S(50)}, AlignLeft)
 		c.Text("Version "+core.AppVersion, d.F.BodySemi, p.AccentInk, Rect{x0 + ls + S(20), body.Y + S(128), S(300), S(24)}, AlignLeft)
 		c.TextWrap("A modern FTP, FTPS and SFTP client with a dual-pane browser, transfer queue and site manager.\n\nProtocols: "+
 			remote.ProtocolLabel(remote.SFTP)+", FTPS (explicit and implicit TLS), FTP.\nSettings folder: "+core.ConfigDir(),

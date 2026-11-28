@@ -6,10 +6,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"shoredrop/internal/logo"
+	"porthawk/internal/logo"
 )
 
-// drawLogo draws the ShoreDrop mark in a size×size box.
+// drawLogo draws the PortHawk mark in a size×size box.
 func drawLogo(c *Canvas, x, y, size int, col Color) {
 	lines, w := logo.Strokes(float64(size))
 	for _, l := range lines {
@@ -21,15 +21,15 @@ func drawLogo(c *Canvas, x, y, size int, col Color) {
 	}
 }
 
-// drawBrand draws logo + "ShoreDrop" + an optional subtitle; returns the right edge.
+// drawBrand draws logo + "PortHawk" + an optional subtitle; returns the right edge.
 func drawBrand(c *Canvas, w *Window, x, y, h int, sub string, subBig bool) int {
 	p := c.P
 	ls := h
 	drawLogo(c, x, y, ls, p.Logo)
 	tx := x + ls + w.S(14)
 	f := w.F.Brand
-	tw := f.Measure("ShoreDrop")
-	c.Text("ShoreDrop", f, p.TitleText, Rect{tx, y - w.S(4), tw + w.S(4), h + w.S(4)}, AlignLeft)
+	tw := f.Measure("PortHawk")
+	c.Text("PortHawk", f, p.TitleText, Rect{tx, y - w.S(4), tw + w.S(4), h + w.S(4)}, AlignLeft)
 	ex := tx + tw
 	if sub != "" {
 		sf := w.F.BrandSub

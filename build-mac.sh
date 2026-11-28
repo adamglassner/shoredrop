@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds ShoreDrop.app for Apple Silicon Macs and packs it into a zip.
+# Builds PortHawk.app for Apple Silicon Macs and packs it into a zip.
 #
 # On a Mac: needs Go 1.24+ and the Xcode Command Line Tools
 #   (xcode-select --install). The bundle is ad-hoc signed with codesign.
@@ -9,7 +9,7 @@
 #   with rcodesign (https://github.com/indygreg/apple-platform-rs) if found.
 set -e
 cd "$(dirname "$0")"
-VERSION=1.0.1
+VERSION=1.1.0
 OUT=build/mac
 mkdir -p "$OUT"
 
@@ -22,21 +22,21 @@ if [ "$(uname -s)" != "Darwin" ]; then
 fi
 
 # -s -w: no DWARF, which also skips dsymutil/strip steps that need Apple tools
-go build -trimpath -ldflags "-s -w" -o "$OUT/ShoreDrop" ./cmd/shoredrop
-GOOS= GOARCH= CGO_ENABLED=0 go run ./tools/mkicns -o "$OUT/ShoreDrop.icns"
-GOOS= GOARCH= CGO_ENABLED=0 go run ./tools/macapp -bin "$OUT/ShoreDrop" -icns "$OUT/ShoreDrop.icns" -out "$OUT/ShoreDrop.app" -version "$VERSION"
+go build -trimpath -ldflags "-s -w" -o "$OUT/PortHawk" ./cmd/porthawk
+GOOS= GOARCH= CGO_ENABLED=0 go run ./tools/mkicns -o "$OUT/PortHawk.icns"
+GOOS= GOARCH= CGO_ENABLED=0 go run ./tools/macapp -bin "$OUT/PortHawk" -icns "$OUT/PortHawk.icns" -out "$OUT/PortHawk.app" -version "$VERSION"
 
 if command -v codesign >/dev/null 2>&1; then
-	codesign --force --deep --sign - --timestamp=none "$OUT/ShoreDrop.app"
-	codesign --verify --verbose "$OUT/ShoreDrop.app"
+	codesign --force --deep --sign - --timestamp=none "$OUT/PortHawk.app"
+	codesign --verify --verbose "$OUT/PortHawk.app"
 elif command -v rcodesign >/dev/null 2>&1; then
-	rcodesign sign "$OUT/ShoreDrop.app"
-	rcodesign print-signature-info "$OUT/ShoreDrop.app/Contents/MacOS/ShoreDrop" | grep -E "flags: CodeSignatureFlags|identifier:"
+	rcodesign sign "$OUT/PortHawk.app"
+	rcodesign print-signature-info "$OUT/PortHawk.app/Contents/MacOS/PortHawk" | grep -E "flags: CodeSignatureFlags|identifier:"
 else
 	echo "warning: no codesign or rcodesign; the bundle keeps the linker's ad-hoc signature only" >&2
 fi
 
-ZIP="build/ShoreDrop-$VERSION-macOS-arm64.zip"
+ZIP="build/PortHawk-$VERSION-macOS-arm64.zip"
 rm -f "$ZIP"
-GOOS= GOARCH= CGO_ENABLED=0 go run ./tools/macapp -out "$OUT/ShoreDrop.app" -zip "$ZIP"
+GOOS= GOARCH= CGO_ENABLED=0 go run ./tools/macapp -out "$OUT/PortHawk.app" -zip "$ZIP"
 ls -l "$ZIP"

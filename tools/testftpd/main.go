@@ -1,4 +1,4 @@
-// Command testftpd is a tiny FTP/FTPS server for testing ShoreDrop locally.
+// Command testftpd is a tiny FTP/FTPS server for testing PortHawk locally.
 // It listens on 127.0.0.1 only and serves a folder next to the executable.
 //
 //	testftpd [-port 2121] [-root .\ftproot] [-user sdtest] [-pass sdtest-2026]
@@ -49,7 +49,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Printf("ShoreDrop test FTP/FTPS server\nListening on 127.0.0.1:%d   user %q   password %q\nServing %s\nClose this window to stop.\n\n", *port, user, pass, root)
+	fmt.Printf("PortHawk test FTP/FTPS server\nListening on 127.0.0.1:%d   user %q   password %q\nServing %s\nClose this window to stop.\n\n", *port, user, pass, root)
 	for {
 		c, err := ln.Accept()
 		if err != nil {
@@ -139,7 +139,7 @@ func handle(c net.Conn) {
 	defer c.Close()
 	s := &sess{conn: c, r: bufio.NewReader(c), cwd: "/"}
 	fmt.Println("connection from", c.RemoteAddr())
-	s.reply("220 ShoreDrop test server ready")
+	s.reply("220 PortHawk test server ready")
 	for {
 		line, err := s.r.ReadString('\n')
 		if err != nil {

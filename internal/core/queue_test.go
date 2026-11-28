@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"shoredrop/internal/remote"
+	"porthawk/internal/remote"
 )
 
 func waitFor(t *testing.T, what string, timeout time.Duration, cond func() bool) {

@@ -12,14 +12,14 @@ import (
 	"syscall"
 	"unsafe"
 
-	"shoredrop/internal/core"
+	"porthawk/internal/core"
 )
 
-// Installer for ShoreDrop: a per-user install (no administrator rights)
-// into %LOCALAPPDATA%\Programs\ShoreDrop with Start menu and desktop
+// Installer for PortHawk: a per-user install (no administrator rights)
+// into %LOCALAPPDATA%\Programs\PortHawk with Start menu and desktop
 // shortcuts and an entry in Settings > Apps.
 
-const uninstallKey = `Software\Microsoft\Windows\CurrentVersion\Uninstall\ShoreDrop`
+const uninstallKey = `Software\Microsoft\Windows\CurrentVersion\Uninstall\PortHawk`
 
 var (
 	pRegCreateKeyExW = advapi.NewProc("RegCreateKeyExW")
@@ -38,7 +38,7 @@ func defaultInstallDir() string {
 		home, _ := os.UserHomeDir()
 		base = filepath.Join(home, "AppData", "Local")
 	}
-	return filepath.Join(base, "Programs", "ShoreDrop")
+	return filepath.Join(base, "Programs", "PortHawk")
 }
 
 func startMenuDir() string {
@@ -96,11 +96,11 @@ func registerUninstall(dir, version string, sizeKB uint32) error {
 		return fmt.Errorf("could not write the uninstall registry entry (%d)", r)
 	}
 	defer pRegCloseKey.Call(key)
-	exe := filepath.Join(dir, "ShoreDrop.exe")
-	un := filepath.Join(dir, "Uninstall ShoreDrop.exe")
-	regSetString(key, "DisplayName", "ShoreDrop")
+	exe := filepath.Join(dir, "PortHawk.exe")
+	un := filepath.Join(dir, "Uninstall PortHawk.exe")
+	regSetString(key, "DisplayName", "PortHawk")
 	regSetString(key, "DisplayVersion", version)
-	regSetString(key, "Publisher", "ShoreDrop")
+	regSetString(key, "Publisher", "PortHawk")
 	regSetString(key, "DisplayIcon", exe+",0")
 	regSetString(key, "InstallLocation", dir)
 	regSetString(key, "UninstallString", `"`+un+`" /uninstall`)
@@ -116,7 +116,7 @@ func install(payload []byte, dir string, desktop bool, version string) error {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
-	exe := filepath.Join(dir, "ShoreDrop.exe")
+	exe := filepath.Join(dir, "PortHawk.exe")
 	tmp := exe + ".new"
 	if err := os.WriteFile(tmp, payload, 0o755); err != nil {
 		return err
@@ -127,7 +127,7 @@ func install(payload []byte, dir string, desktop bool, version string) error {
 		os.Remove(old)
 		if err2 := os.Rename(exe, old); err2 != nil {
 			os.Remove(tmp)
-			return errors.New("ShoreDrop is running. Close it and run Setup again")
+			return errors.New("PortHawk is running. Close it and run Setup again")
 		}
 		if err := os.Rename(tmp, exe); err != nil {
 			return err
@@ -135,29 +135,46 @@ func install(payload []byte, dir string, desktop bool, version string) error {
 	}
 	self, _ := os.Executable()
 	if data, err := os.ReadFile(self); err == nil {
-		os.WriteFile(filepath.Join(dir, "Uninstall ShoreDrop.exe"), data, 0o755)
+		os.WriteFile(filepath.Join(dir, "Uninstall PortHawk.exe"), data, 0o755)
 	}
-	if err := createShortcut(filepath.Join(startMenuDir(), "ShoreDrop.lnk"), exe, dir, "ShoreDrop FTP, FTPS and SFTP client"); err != nil {
+	if err := createShortcut(filepath.Join(startMenuDir(), "PortHawk.lnk"), exe, dir, "PortHawk FTP, FTPS and SFTP client"); err != nil {
 		return err
 	}
-	lnk := filepath.Join(desktopDir(), "ShoreDrop.lnk")
+	lnk := filepath.Join(desktopDir(), "PortHawk.lnk")
 	if desktop {
-		createShortcut(lnk, exe, dir, "ShoreDrop FTP, FTPS and SFTP client")
+		createShortcut(lnk, exe, dir, "PortHawk FTP, FTPS and SFTP client")
 	} else {
 		os.Remove(lnk)
 	}
+	removeShoreDrop()
 	return registerUninstall(dir, version, uint32(len(payload)/1024*2))
+}
+
+// removeShoreDrop removes an install of PortHawk's former name (ShoreDrop,
+// before 1.1.0): its program folder, shortcuts and Apps & features entry.
+// Settings and saved passwords are kept and carried over by PortHawk.
+func removeShoreDrop() {
+	old := filepath.Join(filepath.Dir(defaultInstallDir()), "ShoreDrop")
+	if err := os.Remove(filepath.Join(old, "ShoreDrop.exe")); err != nil && !os.IsNotExist(err) {
+		return // still running; leave it alone
+	}
+	os.Remove(filepath.Join(old, "ShoreDrop.exe.old"))
+	os.Remove(filepath.Join(old, "Uninstall ShoreDrop.exe"))
+	os.Remove(old)
+	os.Remove(filepath.Join(startMenuDir(), "ShoreDrop.lnk"))
+	os.Remove(filepath.Join(desktopDir(), "ShoreDrop.lnk"))
+	pRegDeleteTreeW.Call(0x80000001, up(`Software\Microsoft\Windows\CurrentVersion\Uninstall\ShoreDrop`))
 }
 
 func uninstall(dir string, removeData bool) error {
 	// Remove the program first so nothing else is touched if it's still running.
-	for _, f := range []string{"ShoreDrop.exe", "ShoreDrop.exe.old"} {
+	for _, f := range []string{"PortHawk.exe", "PortHawk.exe.old"} {
 		if err := os.Remove(filepath.Join(dir, f)); err != nil && !os.IsNotExist(err) {
-			return errors.New("ShoreDrop is running. Close it and try again")
+			return errors.New("PortHawk is running. Close it and try again")
 		}
 	}
-	os.Remove(filepath.Join(startMenuDir(), "ShoreDrop.lnk"))
-	os.Remove(filepath.Join(desktopDir(), "ShoreDrop.lnk"))
+	os.Remove(filepath.Join(startMenuDir(), "PortHawk.lnk"))
+	os.Remove(filepath.Join(desktopDir(), "PortHawk.lnk"))
 	pRegDeleteTreeW.Call(0x80000001, up(uninstallKey))
 	if removeData {
 		sites := core.LoadSites()
@@ -181,10 +198,10 @@ func hasArg(name string) bool {
 	return false
 }
 
-// RunSetup is the entry point of ShoreDrop-Setup.exe (and of the copied uninstaller).
+// RunSetup is the entry point of PortHawk-Setup.exe (and of the copied uninstaller).
 func RunSetup(payload []byte, version string) {
 	self, _ := os.Executable()
-	uninstallMode := hasArg("/uninstall") || strings.EqualFold(filepath.Base(self), "Uninstall ShoreDrop.exe")
+	uninstallMode := hasArg("/uninstall") || strings.EqualFold(filepath.Base(self), "Uninstall PortHawk.exe")
 	silent := hasArg("/S")
 	if silent {
 		var err error
@@ -238,22 +255,22 @@ func runInstallUI(a *App, payload []byte, version string) {
 	dir := NewTextBox(w, "")
 	dir.SetText(defaultInstallDir())
 	browse := NewButton(w, "Browse…", BtnSecondary, func() {
-		if f, ok := pickFolder(w, "Install ShoreDrop to", filepath.Dir(dir.Text())); ok {
-			dir.SetText(filepath.Join(f, "ShoreDrop"))
+		if f, ok := pickFolder(w, "Install PortHawk to", filepath.Dir(dir.Text())); ok {
+			dir.SetText(filepath.Join(f, "PortHawk"))
 		}
 	})
 	desk := NewCheckbox(w, "Create a desktop shortcut", true, nil)
-	launch := NewCheckbox(w, "Launch ShoreDrop when setup finishes", true, nil)
+	launch := NewCheckbox(w, "Launch PortHawk when setup finishes", true, nil)
 	w.Add(dir, browse, desk, launch)
 	state := 0 // 0 ready, 1 done, 2 error
 	msg := ""
-	d.FooterText = "ShoreDrop v" + version
+	d.FooterText = "PortHawk v" + version
 	cancel := d.AddButton("Cancel", BtnSecondary, nil)
 	var installBtn *Button
 	installBtn = d.AddButton("Install", BtnPrimary, func() bool {
 		if state == 1 {
 			if launch.Checked {
-				exe := filepath.Join(dir.Text(), "ShoreDrop.exe")
+				exe := filepath.Join(dir.Text(), "PortHawk.exe")
 				cmd := exec.Command(exe)
 				cmd.Dir = dir.Text()
 				cmd.Start()
@@ -274,7 +291,7 @@ func runInstallUI(a *App, payload []byte, version string) {
 			state, msg = 2, err.Error()
 			installBtn.Text = "Try again"
 		} else {
-			state, msg = 1, "ShoreDrop "+version+" was installed to "+target+". You'll find it in the Start menu"
+			state, msg = 1, "PortHawk "+version+" was installed to "+target+". You'll find it in the Start menu"
 			if desk.Checked {
 				msg += " and on your desktop"
 			}
@@ -309,8 +326,8 @@ func runInstallUI(a *App, payload []byte, version string) {
 			c.Text("Installation complete", w.F.H1, p.TitleText, Rect{r.X + S(76), r.Y + S(26), r.W - S(100), S(40)}, AlignLeft)
 			c.TextWrap(msg, w.F.Body, p.Text2, Rect{r.X + S(28), r.Y + S(84), r.W - S(56), S(80)})
 		default:
-			c.Text("Install ShoreDrop "+version, w.F.H1, p.TitleText, Rect{r.X + S(28), r.Y + S(22), r.W - S(56), S(40)}, AlignLeft)
-			c.TextWrap("A modern FTP, FTPS and SFTP client. No administrator rights are needed — ShoreDrop installs just for you.",
+			c.Text("Install PortHawk "+version, w.F.H1, p.TitleText, Rect{r.X + S(28), r.Y + S(22), r.W - S(56), S(40)}, AlignLeft)
+			c.TextWrap("A modern FTP, FTPS and SFTP client. No administrator rights are needed — PortHawk installs just for you.",
 				w.F.Body, p.Text2, Rect{r.X + S(28), r.Y + S(62), r.W - S(56), S(44)})
 			c.Text("Install location", w.F.Label, p.Text, Rect{r.X + S(28), r.Y + S(112), S(300), S(22)}, AlignLeft)
 			if state == 2 {
@@ -332,7 +349,7 @@ func runUninstallUI(a *App, dir string) {
 	w.Add(data)
 	done := false
 	msg := ""
-	d.FooterText = "ShoreDrop v" + core.AppVersion
+	d.FooterText = "PortHawk v" + core.AppVersion
 	cancel := d.AddButton("Cancel", BtnSecondary, nil)
 	var btn *Button
 	btn = d.AddButton("Uninstall", BtnDanger, func() bool {
@@ -362,12 +379,12 @@ func runUninstallUI(a *App, dir string) {
 		S := w.S
 		if done {
 			drawCheckCircle(c, r.X+S(28), r.Y+S(30), S(34), p.Success, p.Surface)
-			c.Text("ShoreDrop was removed", w.F.H1, p.TitleText, Rect{r.X + S(76), r.Y + S(26), r.W - S(100), S(40)}, AlignLeft)
-			c.TextWrap("Thanks for using ShoreDrop.", w.F.Body, p.Text2, Rect{r.X + S(28), r.Y + S(84), r.W - S(56), S(60)})
+			c.Text("PortHawk was removed", w.F.H1, p.TitleText, Rect{r.X + S(76), r.Y + S(26), r.W - S(100), S(40)}, AlignLeft)
+			c.TextWrap("Thanks for using PortHawk.", w.F.Body, p.Text2, Rect{r.X + S(28), r.Y + S(84), r.W - S(56), S(60)})
 			return
 		}
-		c.Text("Uninstall ShoreDrop", w.F.H1, p.TitleText, Rect{r.X + S(28), r.Y + S(22), r.W - S(56), S(40)}, AlignLeft)
-		c.TextWrap("This removes ShoreDrop from "+dir+" along with its shortcuts. Your saved sites and settings are kept unless you tick the box below.",
+		c.Text("Uninstall PortHawk", w.F.H1, p.TitleText, Rect{r.X + S(28), r.Y + S(22), r.W - S(56), S(40)}, AlignLeft)
+		c.TextWrap("This removes PortHawk from "+dir+" along with its shortcuts. Your saved sites and settings are kept unless you tick the box below.",
 			w.F.Body, p.Text2, Rect{r.X + S(28), r.Y + S(64), r.W - S(56), S(60)})
 		if msg != "" {
 			c.TextWrap("⚠ "+msg, w.F.Body, p.Danger, Rect{r.X + S(28), r.Y + S(180), r.W - S(56), S(40)})

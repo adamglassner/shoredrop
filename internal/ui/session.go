@@ -17,9 +17,9 @@ import (
 	"strings"
 	"time"
 
-	"shoredrop/internal/core"
-	"shoredrop/internal/remote"
-	"shoredrop/internal/sshc"
+	"porthawk/internal/core"
+	"porthawk/internal/remote"
+	"porthawk/internal/sshc"
 )
 
 // Session is the browsing connection. Operations run one at a time on a
@@ -422,7 +422,7 @@ func (m *MainWindow) checkHostKey(host string, port int, keyType string, blob []
 				Kind:    MsgSecurity,
 				Title:   "Unknown server key",
 				Heading: "First connection to " + host,
-				Text: "ShoreDrop has not seen this server before, so it can't confirm the server is who it claims to be. " +
+				Text: "PortHawk has not seen this server before, so it can't confirm the server is who it claims to be. " +
 					"If you can, compare the fingerprint below with the one your hosting provider publishes.",
 				Detail:  "Server:  " + id + "\nType:    " + keyType + "\nSHA256:  " + strings.TrimPrefix(sshc.Fingerprint(blob), "SHA256:"),
 				Buttons: []string{"Cancel", "Connect once", "Trust and connect"},
@@ -481,7 +481,7 @@ func (m *MainWindow) checkCert(host string, port int, cs tls.ConnectionState, ve
 			Kind:    MsgSecurity,
 			Title:   "Certificate not trusted",
 			Heading: head,
-			Text: "The connection is encrypted, but ShoreDrop can't confirm the identity of " + host + ". " +
+			Text: "The connection is encrypted, but PortHawk can't confirm the identity of " + host + ". " +
 				"This is common for self-signed certificates on private servers. Only continue if you trust this server.",
 			Detail: fmt.Sprintf("Subject:  %s\nIssuer:   %s\nValid:    %s – %s\nSHA-256:  %s\nReason:   %v",
 				leaf.Subject.CommonName, leaf.Issuer.CommonName, leaf.NotBefore.Format("2006-01-02"), leaf.NotAfter.Format("2006-01-02"),

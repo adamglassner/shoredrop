@@ -47,27 +47,27 @@ jobs:
           go vet ./internal/...
           go test ./internal/... -count=1
 
-      - name: Build ShoreDrop.exe + ShoreDrop-Setup.exe
+      - name: Build PortHawk.exe + PortHawk-Setup.exe
         shell: pwsh
         run: ./build.ps1
 
       - name: Portable zip
         shell: pwsh
-        run: Compress-Archive -Path build/ShoreDrop.exe -DestinationPath "build/ShoreDrop-${{ steps.ver.outputs.version }}-win-x64.zip" -Force
+        run: Compress-Archive -Path build/PortHawk.exe -DestinationPath "build/PortHawk-${{ steps.ver.outputs.version }}-win-x64.zip" -Force
 
       - name: Smoke test (starts in light and dark, installer, uninstaller)
         shell: pwsh
         run: |
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
           New-Item -ItemType Directory -Force screenshots | Out-Null
-          $data = Join-Path $env:APPDATA 'ShoreDrop'
+          $data = Join-Path $env:APPDATA 'PortHawk'
           New-Item -ItemType Directory -Force $data | Out-Null
           $summary = "## Windows smoke test`n"
           foreach ($theme in 'dark', 'light') {
             @{ theme = $theme } | ConvertTo-Json | Set-Content (Join-Path $data 'settings.json')
-            $p = Start-Process build/ShoreDrop.exe -PassThru
+            $p = Start-Process build/PortHawk.exe -PassThru
             Start-Sleep -Seconds 10
-            if ($p.HasExited) { throw "ShoreDrop exited during startup with theme $theme (exit $($p.ExitCode))" }
+            if ($p.HasExited) { throw "PortHawk exited during startup with theme $theme (exit $($p.ExitCode))" }
             try {
               $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
               $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
@@ -80,13 +80,13 @@ jobs:
           }
           if (Test-Path (Join-Path $data 'crash.log')) { Get-Content (Join-Path $data 'crash.log'); throw 'crash.log was written' }
 
-          $p = Start-Process build/ShoreDrop-Setup.exe -ArgumentList '/S' -Wait -PassThru
-          $dir = Join-Path $env:LOCALAPPDATA 'Programs\ShoreDrop'
-          if (-not (Test-Path (Join-Path $dir 'ShoreDrop.exe'))) { throw "Installer did not install ShoreDrop.exe (exit $($p.ExitCode))" }
+          $p = Start-Process build/PortHawk-Setup.exe -ArgumentList '/S' -Wait -PassThru
+          $dir = Join-Path $env:LOCALAPPDATA 'Programs\PortHawk'
+          if (-not (Test-Path (Join-Path $dir 'PortHawk.exe'))) { throw "Installer did not install PortHawk.exe (exit $($p.ExitCode))" }
           $summary += "- Silent install to $dir`n"
-          $p = Start-Process (Join-Path $dir 'Uninstall ShoreDrop.exe') -ArgumentList '/uninstall', '/S' -Wait -PassThru
+          $p = Start-Process (Join-Path $dir 'Uninstall PortHawk.exe') -ArgumentList '/uninstall', '/S' -Wait -PassThru
           Start-Sleep -Seconds 3
-          if (Test-Path (Join-Path $dir 'ShoreDrop.exe')) { throw "Uninstaller left ShoreDrop.exe behind (exit $($p.ExitCode))" }
+          if (Test-Path (Join-Path $dir 'PortHawk.exe')) { throw "Uninstaller left PortHawk.exe behind (exit $($p.ExitCode))" }
           $summary += "- Silent uninstall`n"
           $summary >> $env:GITHUB_STEP_SUMMARY
 
@@ -114,16 +114,16 @@ jobs:
               EnumWindows((h, l) => {
                 var sb = new StringBuilder(64);
                 GetClassName(h, sb, 64);
-                if (sb.ToString() == "ShoreDropPopup" && IsWindowVisible(h)) { RECT r; GetWindowRect(h, out r); left = r.L; }
+                if (sb.ToString() == "PortHawkPopup" && IsWindowVisible(h)) { RECT r; GetWindowRect(h, out r); left = r.L; }
                 return true;
               }, IntPtr.Zero);
               return left;
             }
           }
           "@
-          $data = Join-Path $env:APPDATA 'ShoreDrop'
+          $data = Join-Path $env:APPDATA 'PortHawk'
           @{ theme = 'light' } | ConvertTo-Json | Set-Content (Join-Path $data 'settings.json')
-          $p = Start-Process build/ShoreDrop.exe -PassThru
+          $p = Start-Process build/PortHawk.exe -PassThru
           Start-Sleep -Seconds 6
           $p.Refresh()
           $h = $p.MainWindowHandle
@@ -152,9 +152,9 @@ jobs:
         with:
           name: windows
           path: |
-            build/ShoreDrop.exe
-            build/ShoreDrop-Setup.exe
-            build/ShoreDrop-*-win-x64.zip
+            build/PortHawk.exe
+            build/PortHawk-Setup.exe
+            build/PortHawk-*-win-x64.zip
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -172,24 +172,24 @@ jobs:
         with:
           go-version: '1.24.x'
 
-      - name: Build ShoreDrop.app
+      - name: Build PortHawk.app
         run: ./build-mac.sh
 
       - name: Smoke test (starts in light and dark)
         run: |
           set -e
           mkdir -p screenshots
-          data="$HOME/Library/Application Support/ShoreDrop"
+          data="$HOME/Library/Application Support/PortHawk"
           mkdir -p "$data"
           echo "## macOS smoke test" >> "$GITHUB_STEP_SUMMARY"
           for theme in dark light; do
             printf '{"theme":"%s"}' "$theme" > "$data/settings.json"
-            build/mac/ShoreDrop.app/Contents/MacOS/ShoreDrop > "screenshots/mac-$theme.log" 2>&1 &
+            build/mac/PortHawk.app/Contents/MacOS/PortHawk > "screenshots/mac-$theme.log" 2>&1 &
             pid=$!
             sleep 12
             if ! kill -0 $pid 2>/dev/null; then
               cat "screenshots/mac-$theme.log"
-              echo "ShoreDrop exited during startup with theme $theme"
+              echo "PortHawk exited during startup with theme $theme"
               exit 1
             fi
             screencapture -x "screenshots/mac-$theme.png" || echo "screenshot not available"
@@ -202,7 +202,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: macos
-          path: build/ShoreDrop-*-macOS-arm64.zip
+          path: build/PortHawk-*-macOS-arm64.zip
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -231,28 +231,28 @@ jobs:
           V: ${{ needs.windows.outputs.version }}
         run: |
           set -e
-          files="dist/ShoreDrop-Setup.exe dist/ShoreDrop.exe dist/ShoreDrop-$V-win-x64.zip"
-          mac="dist/ShoreDrop-$V-macOS-arm64.zip"
+          files="dist/PortHawk-Setup.exe dist/PortHawk.exe dist/PortHawk-$V-win-x64.zip"
+          mac="dist/PortHawk-$V-macOS-arm64.zip"
           if [ -f "$mac" ]; then files="$files $mac"; fi
           ls -l $files
-          notes="ShoreDrop $V — FTP, FTPS and SFTP client.
+          notes="PortHawk $V — FTP, FTPS and SFTP client.
 
           **Windows 10/11 (x64)**
-          - **ShoreDrop-Setup.exe**: installer (Start menu + desktop shortcuts, uninstaller; no admin rights needed).
-          - **ShoreDrop.exe**: portable app, runs from anywhere.
-          - **ShoreDrop-$V-win-x64.zip**: the portable app zipped (used by the Bytehawk Studio Launcher)."
+          - **PortHawk-Setup.exe**: installer (Start menu + desktop shortcuts, uninstaller; no admin rights needed).
+          - **PortHawk.exe**: portable app, runs from anywhere.
+          - **PortHawk-$V-win-x64.zip**: the portable app zipped (used by the Bytehawk Studio Launcher)."
           if [ -f "$mac" ]; then
             notes="$notes
 
           **macOS 11+ (Apple Silicon)**
-          - **ShoreDrop-$V-macOS-arm64.zip**: unzip and drag ShoreDrop.app to Applications. The app is not notarized: allow it once in System Settings › Privacy & Security › Open Anyway, or run \`xattr -dr com.apple.quarantine /Applications/ShoreDrop.app\`."
+          - **PortHawk-$V-macOS-arm64.zip**: unzip and drag PortHawk.app to Applications. The app is not notarized: allow it once in System Settings › Privacy & Security › Open Anyway, or run \`xattr -dr com.apple.quarantine /Applications/PortHawk.app\`."
           fi
           notes="$notes
 
           Built from ${GITHUB_SHA::7}."
           if gh release view "v$V" >/dev/null 2>&1; then
             gh release upload "v$V" $files --clobber
-            gh release edit "v$V" --prerelease=false --latest --title "ShoreDrop $V" --notes "$notes"
+            gh release edit "v$V" --prerelease=false --latest --title "PortHawk $V" --notes "$notes"
           else
-            gh release create "v$V" $files --target "$GITHUB_SHA" --latest --title "ShoreDrop $V" --notes "$notes"
+            gh release create "v$V" $files --target "$GITHUB_SHA" --latest --title "PortHawk $V" --notes "$notes"
           fi

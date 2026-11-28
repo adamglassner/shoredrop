@@ -14,9 +14,9 @@ import (
 	"strings"
 	"time"
 
-	"shoredrop/internal/ftpc"
-	"shoredrop/internal/sftp"
-	"shoredrop/internal/sshc"
+	"porthawk/internal/ftpc"
+	"porthawk/internal/sftp"
+	"porthawk/internal/sshc"
 )
 
 // Protocol identifiers.

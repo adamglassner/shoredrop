@@ -7,10 +7,10 @@ import (
 	"strconv"
 	"strings"
 
-	"shoredrop/internal/core"
+	"porthawk/internal/core"
 )
 
-// Dialog is a modal window with ShoreDrop chrome: a header with the logo,
+// Dialog is a modal window with PortHawk chrome: a header with the logo,
 // a body and a footer with buttons.
 type Dialog struct {
 	*Window
@@ -29,7 +29,7 @@ type Dialog struct {
 }
 
 func (a *App) newDialog(owner *Window, title string, w, h int, big bool) *Dialog {
-	win := a.newWindow(winOpts{title: "ShoreDrop — " + title, w: w, h: h, owner: owner, dialog: true})
+	win := a.newWindow(winOpts{title: "PortHawk — " + title, w: w, h: h, owner: owner, dialog: true})
 	d := &Dialog{Window: win, Title: title, BigHeader: big, Result: -1, DefaultBtn: -1}
 	d.closeBtn = &Button{Base: Base{W: win}, Icon: icChromeX, Style: BtnChromeClose, OnClick: func() { d.Result = -1; win.Close() }}
 	win.Add(d.closeBtn)
@@ -204,7 +204,7 @@ func (a *App) Message(owner *Window, o MessageOpts) (int, bool) {
 	}
 	title := o.Title
 	if title == "" {
-		title = "ShoreDrop"
+		title = "PortHawk"
 	}
 	d := a.newDialog(owner, title, 600, 56+bodyH+64, false)
 	var cb *Checkbox
@@ -414,15 +414,15 @@ func (a *App) ChmodDialog(owner *Window, names []string, mode uint32, hasDirs bo
 
 // About shows the About box.
 func (a *App) About(owner *Window) {
-	d := a.newDialog(owner, "About ShoreDrop", 520, 56+330+64, false)
+	d := a.newDialog(owner, "About PortHawk", 520, 56+330+64, false)
 	d.AddButton("Close", BtnPrimary, nil)
 	d.DefaultBtn = 0
-	d.FooterText = "ShoreDrop v" + core.AppVersion
+	d.FooterText = "PortHawk v" + core.AppVersion
 	d.PaintBody = func(c *Canvas, r Rect) {
 		p := c.P
 		ls := d.S(84)
 		drawLogo(c, r.X+(r.W-ls)/2, r.Y+d.S(26), ls, p.Logo)
-		c.Text("ShoreDrop", d.F.Brand, p.TitleText, Rect{r.X, r.Y + d.S(118), r.W, d.S(50)}, AlignCenter)
+		c.Text("PortHawk", d.F.Brand, p.TitleText, Rect{r.X, r.Y + d.S(118), r.W, d.S(50)}, AlignCenter)
 		c.Text("Version "+core.AppVersion, d.F.BodySemi, p.AccentInk, Rect{r.X, r.Y + d.S(168), r.W, d.S(24)}, AlignCenter)
 		c.Text("A modern FTP, FTPS and SFTP client.", d.F.Body, p.Text2, Rect{r.X, r.Y + d.S(198), r.W, d.S(22)}, AlignCenter)
 		c.Text("Saved passwords are kept in "+core.CredentialStoreName+".", d.F.Small, p.Text2, Rect{r.X, r.Y + d.S(226), r.W, d.S(20)}, AlignCenter)

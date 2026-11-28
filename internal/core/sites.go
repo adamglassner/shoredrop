@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"shoredrop/internal/remote"
+	"porthawk/internal/remote"
 )
 
 // Logon types for a site.
@@ -37,7 +37,7 @@ type Site struct {
 }
 
 // CredentialTarget is the credential-store key for this site's password.
-func (s *Site) CredentialTarget() string { return "ShoreDrop/site/" + s.ID }
+func (s *Site) CredentialTarget() string { return "PortHawk/site/" + s.ID }
 
 // Label is "Name — PROTO".
 func (s *Site) Label() string { return s.Name + " — " + remote.ProtocolLabel(s.Protocol) }

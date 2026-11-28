@@ -1,4 +1,4 @@
-// Command mkicns renders the ShoreDrop macOS app icon (the wave-and-arrow
+// Command mkicns renders the PortHawk macOS app icon (the wave-and-arrow
 // mark on a rounded tile, following the macOS icon grid) and writes it as an
 // .icns file, plus an optional 1024 px PNG.
 package main
@@ -14,11 +14,11 @@ import (
 	"math"
 	"os"
 
-	"shoredrop/internal/logo"
+	"porthawk/internal/logo"
 )
 
 func main() {
-	out := flag.String("o", "ShoreDrop.icns", "output .icns")
+	out := flag.String("o", "PortHawk.icns", "output .icns")
 	pngOut := flag.String("png", "", "also write the 1024 px icon as PNG")
 	flag.Parse()
 

@@ -7,7 +7,7 @@ import (
 	"syscall"
 	"unsafe"
 
-	"shoredrop/internal/core"
+	"porthawk/internal/core"
 )
 
 // appPlat is the Win32 part of App.
@@ -66,7 +66,7 @@ func (a *App) registerClasses() {
 	for _, c := range []struct {
 		name  string
 		style uint32
-	}{{"ShoreDropWindow", CS_DBLCLKS}, {"ShoreDropPopup", CS_DBLCLKS | CS_DROPSHADOW}} {
+	}{{"PortHawkWindow", CS_DBLCLKS}, {"PortHawkPopup", CS_DBLCLKS | CS_DROPSHADOW}} {
 		wc := WNDCLASSEXW{
 			Style:     c.style,
 			WndProc:   wndProcCB,
@@ -138,7 +138,7 @@ func (a *App) newWindow(o winOpts) *Window {
 		}
 	}
 	w.setDPI(dpi)
-	class := "ShoreDropWindow"
+	class := "PortHawkWindow"
 	style := uintptr(WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN)
 	ex := uintptr(WS_EX_APPWINDOW)
 	var parent uintptr
@@ -153,7 +153,7 @@ func (a *App) newWindow(o winOpts) *Window {
 		}
 	}
 	if o.popup {
-		class = "ShoreDropPopup"
+		class = "PortHawkPopup"
 		style = WS_POPUP | WS_CLIPCHILDREN
 		ex = WS_EX_TOOLWINDOW | WS_EX_TOPMOST
 		if o.noActivate {

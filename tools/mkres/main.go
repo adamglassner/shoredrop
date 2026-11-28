@@ -1,10 +1,10 @@
-// Command mkres generates Windows resources for ShoreDrop: a multi-size
+// Command mkres generates Windows resources for PortHawk: a multi-size
 // icon (.ico) drawn from the logo geometry, an application manifest and
 // version information, written as a COFF object (.syso) that the Go
 // linker embeds automatically.
 //
-//	go run ./tools/mkres -o cmd/shoredrop/rsrc_windows_amd64.syso -ico build/ShoreDrop.ico \
-//	    -name ShoreDrop -desc "ShoreDrop FTP/SFTP client" -file ShoreDrop.exe
+//	go run ./tools/mkres -o cmd/porthawk/rsrc_windows_amd64.syso -ico build/PortHawk.ico \
+//	    -name PortHawk -desc "PortHawk FTP/SFTP client" -file PortHawk.exe
 package main
 
 import (
@@ -19,7 +19,7 @@ import (
 	"strings"
 	"unicode/utf16"
 
-	"shoredrop/internal/logo"
+	"porthawk/internal/logo"
 )
 
 var sizes = []int{16, 20, 24, 32, 40, 48, 64, 256}
@@ -28,10 +28,10 @@ func main() {
 	out := flag.String("o", "rsrc.syso", "output .syso")
 	icoOut := flag.String("ico", "", "also write the .ico here")
 	pngOut := flag.String("png", "", "also write a 256px PNG here")
-	name := flag.String("name", "ShoreDrop", "product name")
-	desc := flag.String("desc", "ShoreDrop", "file description")
-	file := flag.String("file", "ShoreDrop.exe", "original file name")
-	version := flag.String("version", "1.0.1", "version x.y.z")
+	name := flag.String("name", "PortHawk", "product name")
+	desc := flag.String("desc", "PortHawk", "file description")
+	file := flag.String("file", "PortHawk.exe", "original file name")
+	version := flag.String("version", "1.1.0", "version x.y.z")
 	flag.Parse()
 
 	var images [][]byte

@@ -1,4 +1,4 @@
-// Package logo defines the ShoreDrop mark: three teal waves with a small,
+// Package logo defines the PortHawk mark: three teal waves with a small,
 // straight down-arrow above them. The same geometry drives the in-app
 // drawing and the generated application icon.
 package logo

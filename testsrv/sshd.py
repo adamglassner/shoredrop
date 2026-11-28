@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Test SSH/SFTP server for ShoreDrop.
+"""Test SSH/SFTP server for PortHawk.
 
 The SSH transport (key exchange, ciphers, MACs, host keys, auth) is the
-real libssh 0.10 server implementation, loaded with ctypes, so ShoreDrop's
+real libssh 0.10 server implementation, loaded with ctypes, so PortHawk's
 SSH client is checked against an independent implementation. The SFTP v3
 subsystem on top is a small Python implementation serving a directory.
 

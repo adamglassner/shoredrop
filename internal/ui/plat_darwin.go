@@ -17,7 +17,7 @@ import (
 	"unicode/utf8"
 	"unsafe"
 
-	"shoredrop/internal/core"
+	"porthawk/internal/core"
 )
 
 // AppKit must run on the process's main thread, which is the thread the Go
@@ -401,7 +401,7 @@ func goWheel(id C.int, x, y, dy C.double, precise C.int, mods C.ulong) {
 		return
 	}
 	defer recoverUI("wheel")
-	// Windows reports 120 units per notch, which ShoreDrop scrolls as three
+	// Windows reports 120 units per notch, which PortHawk scrolls as three
 	// rows (~84 pt); trackpads report points, wheels report lines.
 	if precise != 0 {
 		w.wheelAcc += float64(dy) * 120 / 84
@@ -417,7 +417,7 @@ func goWheel(id C.int, x, y, dy C.double, precise C.int, mods C.ulong) {
 	w.routeWheel(int(x), int(y), d, shift)
 }
 
-// macVK maps a macOS virtual key code to the Win32 VK code ShoreDrop uses.
+// macVK maps a macOS virtual key code to the Win32 VK code PortHawk uses.
 func macVK(code int, chars string) int {
 	switch code {
 	case 36, 76:

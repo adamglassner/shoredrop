@@ -60,7 +60,7 @@ type Palette struct {
 	Track     Color // progress / slider track
 }
 
-// Light and Dark palettes, derived from the ShoreDrop design screenshots.
+// Light and Dark palettes, derived from the PortHawk design screenshots.
 // Every text/background pair is checked for WCAG contrast in theme_test.go.
 var Light = Palette{
 	Window:    hex(0xF1F3F4),

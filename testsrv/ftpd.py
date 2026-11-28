@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Minimal threaded FTP/FTPS test server for ShoreDrop's integration tests.
+"""Minimal threaded FTP/FTPS test server for PortHawk's integration tests.
 
 usage: ftpd.py PORT IMPLICIT_PORT ROOT CERT KEY [--no-mlsd] [--no-epsv] [--dos]
 """
@@ -62,7 +62,7 @@ class H(socketserver.StreamRequestHandler):
         s.close()
 
     def handle(self):
-        self.reply("220 ShoreDrop test FTP server ready")
+        self.reply("220 PortHawk test FTP server ready")
         while True:
             line = self.rfile.readline()
             if not line: return

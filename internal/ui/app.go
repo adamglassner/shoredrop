@@ -5,7 +5,7 @@ package ui
 import (
 	"sync"
 
-	"shoredrop/internal/core"
+	"porthawk/internal/core"
 )
 
 // App owns the UI thread, windows and appearance.

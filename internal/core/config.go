@@ -1,4 +1,4 @@
-// Package core holds ShoreDrop's platform-independent application state:
+// Package core holds PortHawk's platform-independent application state:
 // settings, saved sites, credentials, the transfer queue and the log.
 package core
 
@@ -13,8 +13,8 @@ import (
 )
 
 const (
-	AppName    = "ShoreDrop"
-	AppVersion = "1.0.1"
+	AppName    = "PortHawk"
+	AppVersion = "1.1.0"
 )
 
 // WindowState remembers the main window layout.
@@ -79,15 +79,28 @@ func DefaultSettings() Settings {
 
 // ConfigDir returns the per-user configuration directory.
 func ConfigDir() string {
-	if d := os.Getenv("SHOREDROP_CONFIG_DIR"); d != "" {
+	if d := os.Getenv("PORTHAWK_CONFIG_DIR"); d != "" {
 		return d
 	}
 	base, err := os.UserConfigDir()
 	if err != nil {
 		base = "."
 	}
-	return filepath.Join(base, AppName)
+	dir := filepath.Join(base, AppName)
+	migrateOnce.Do(func() {
+		// PortHawk was called ShoreDrop before 1.1.0: carry its settings,
+		// sites and trusted keys over the first time
+		old := filepath.Join(base, "ShoreDrop")
+		if _, err := os.Stat(dir); os.IsNotExist(err) {
+			if _, err := os.Stat(old); err == nil {
+				os.Rename(old, dir)
+			}
+		}
+	})
+	return dir
 }
+
+var migrateOnce sync.Once
 
 var fileMu sync.Mutex
 

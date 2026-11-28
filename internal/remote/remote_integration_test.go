@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"shoredrop/internal/sshc"
+	"porthawk/internal/sshc"
 )
 
 // Integration tests run against servers started by the test harness

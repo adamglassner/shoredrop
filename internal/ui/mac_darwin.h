@@ -2,8 +2,8 @@
 // Objects cross the boundary as retained handles (SDHandle) that Go releases
 // through the matching *_destroy / *_release calls.
 
-#ifndef SHOREDROP_MAC_H
-#define SHOREDROP_MAC_H
+#ifndef PORTHAWK_MAC_H
+#define PORTHAWK_MAC_H
 
 #include <stdint.h>
 

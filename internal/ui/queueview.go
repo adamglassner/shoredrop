@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"shoredrop/internal/core"
+	"porthawk/internal/core"
 )
 
 // vscroll is a reusable thin vertical scrollbar.

@@ -14,7 +14,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"shoredrop/internal/remote"
+	"porthawk/internal/remote"
 )
 
 // Direction of a transfer.

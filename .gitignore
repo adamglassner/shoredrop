@@ -1,5 +1,5 @@
 build/
-cmd/setup/payload/ShoreDrop.exe
+cmd/setup/payload/PortHawk.exe
 testsrv/keys/
 testsrv/root/
 testsrv/froot*/

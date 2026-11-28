@@ -1,5 +1,5 @@
 // Package sshc is a small, dependency-free SSH-2 client (transport, user
-// authentication and session channels) written for ShoreDrop's SFTP support.
+// authentication and session channels) written for PortHawk's SFTP support.
 package sshc
 
 import (

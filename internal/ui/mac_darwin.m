@@ -1,4 +1,4 @@
-// AppKit, Core Graphics and Core Text layer for the macOS build of ShoreDrop.
+// AppKit, Core Graphics and Core Text layer for the macOS build of PortHawk.
 // Go owns all UI state; this file creates native windows, text fields and
 // menus, draws primitives for the Go Canvas and forwards events to Go.
 
@@ -430,7 +430,7 @@ unsigned long sd_modifier_flags(void) {
 
 void sd_alert(const char *msg) {
 	NSAlert *a = [NSAlert new];
-	a.messageText = @"ShoreDrop";
+	a.messageText = @"PortHawk";
 	a.informativeText = str(msg);
 	a.alertStyle = NSAlertStyleCritical;
 	[a runModal];
@@ -1125,7 +1125,7 @@ void sd_menubar_add(SDHandle h, int index, int role) {
 	}
 	if (role == 1) {
 		// the application menu takes its title from the bundle name
-		top.title = @"ShoreDrop";
+		top.title = @"PortHawk";
 	}
 }
 

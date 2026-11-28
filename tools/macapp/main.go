@@ -1,4 +1,4 @@
-// Command macapp assembles ShoreDrop.app from a macOS binary and an .icns
+// Command macapp assembles PortHawk.app from a macOS binary and an .icns
 // icon, or (with -zip) packs a finished, signed bundle into a zip archive
 // that keeps the executable bit, as Finder's Archive Utility expects.
 package main
@@ -22,17 +22,17 @@ const plist = `<?xml version="1.0" encoding="UTF-8"?>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>ShoreDrop</string>
+	<string>PortHawk</string>
 	<key>CFBundleExecutable</key>
-	<string>ShoreDrop</string>
+	<string>PortHawk</string>
 	<key>CFBundleIconFile</key>
-	<string>ShoreDrop</string>
+	<string>PortHawk</string>
 	<key>CFBundleIdentifier</key>
-	<string>io.github.adamglassner.shoredrop</string>
+	<string>io.github.adamglassner.porthawk</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>ShoreDrop</string>
+	<string>PortHawk</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -54,7 +54,7 @@ const plist = `<?xml version="1.0" encoding="UTF-8"?>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>ShoreDrop {{VERSION}}</string>
+	<string>PortHawk {{VERSION}}</string>
 </dict>
 </plist>
 `
@@ -62,8 +62,8 @@ const plist = `<?xml version="1.0" encoding="UTF-8"?>
 func main() {
 	bin := flag.String("bin", "", "macOS executable")
 	icns := flag.String("icns", "", ".icns icon")
-	out := flag.String("out", "ShoreDrop.app", "bundle to create")
-	version := flag.String("version", "1.0.1", "version")
+	out := flag.String("out", "PortHawk.app", "bundle to create")
+	version := flag.String("version", "1.1.0", "version")
 	zipOut := flag.String("zip", "", "pack the bundle given by -out into this zip instead")
 	flag.Parse()
 
@@ -73,15 +73,15 @@ func main() {
 		return
 	}
 	if *bin == "" || *icns == "" {
-		fmt.Fprintln(os.Stderr, "usage: macapp -bin ShoreDrop -icns ShoreDrop.icns -out ShoreDrop.app")
+		fmt.Fprintln(os.Stderr, "usage: macapp -bin PortHawk -icns PortHawk.icns -out PortHawk.app")
 		os.Exit(2)
 	}
 	must(os.RemoveAll(*out))
 	contents := filepath.Join(*out, "Contents")
 	must(os.MkdirAll(filepath.Join(contents, "MacOS"), 0o755))
 	must(os.MkdirAll(filepath.Join(contents, "Resources"), 0o755))
-	must(copyFile(*bin, filepath.Join(contents, "MacOS", "ShoreDrop"), 0o755))
-	must(copyFile(*icns, filepath.Join(contents, "Resources", "ShoreDrop.icns"), 0o644))
+	must(copyFile(*bin, filepath.Join(contents, "MacOS", "PortHawk"), 0o755))
+	must(copyFile(*icns, filepath.Join(contents, "Resources", "PortHawk.icns"), 0o644))
 	must(os.WriteFile(filepath.Join(contents, "Info.plist"), []byte(strings.ReplaceAll(plist, "{{VERSION}}", *version)), 0o644))
 	must(os.WriteFile(filepath.Join(contents, "PkgInfo"), []byte("APPL????"), 0o644))
 	fmt.Println("wrote", *out)

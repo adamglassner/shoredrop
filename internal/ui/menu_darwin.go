@@ -229,21 +229,21 @@ func addStd(m C.SDHandle, label, selector, shortcut string) {
 func addSep(m C.SDHandle) { C.sd_menu_add(C.uintptr_t(m), nil, nil, 0, 0, 4) }
 
 // setupNativeMenus installs the macOS menu bar: the application menu, Edit,
-// the ShoreDrop menus (File, View, Transfer, Bookmarks), Window and Help.
+// the PortHawk menus (File, View, Transfer, Bookmarks), Window and Help.
 func (m *MainWindow) setupNativeMenus() {
 	a := m.app
-	app := a.menuBarMenu("ShoreDrop", 1, 0, nil)
+	app := a.menuBarMenu("PortHawk", 1, 0, nil)
 	a.addItems(C.uintptr_t(app), []MenuItem{
-		{Label: "About ShoreDrop", Action: func() { a.About(m.w) }},
+		{Label: "About PortHawk", Action: func() { a.About(m.w) }},
 		Sep,
 		{Label: "Settings…", Shortcut: "Ctrl+,", Action: m.openSettings},
 	}, 1, false)
 	addSep(app)
-	addStd(app, "Hide ShoreDrop", "hide:", "Cmd+H")
+	addStd(app, "Hide PortHawk", "hide:", "Cmd+H")
 	addStd(app, "Hide Others", "hideOtherApplications:", "Cmd+Alt+H")
 	addStd(app, "Show All", "unhideAllApplications:", "")
 	addSep(app)
-	addStd(app, "Quit ShoreDrop", "terminate:", "Cmd+Q")
+	addStd(app, "Quit PortHawk", "terminate:", "Cmd+Q")
 
 	edit := a.menuBarMenu("Edit", 4, 0, nil)
 	addStd(edit, "Undo", "undo:", "Cmd+Z")
@@ -282,7 +282,7 @@ func macMenuItems(items []MenuItem) []MenuItem {
 	var out []MenuItem
 	for _, it := range items {
 		switch it.Label {
-		case "Exit", "Settings…", "About ShoreDrop":
+		case "Exit", "Settings…", "About PortHawk":
 			continue
 		}
 		out = append(out, it)

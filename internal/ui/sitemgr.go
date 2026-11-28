@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"strings"
 
-	"shoredrop/internal/core"
-	"shoredrop/internal/remote"
+	"porthawk/internal/core"
+	"porthawk/internal/remote"
 )
 
 var protoIDs = []string{remote.SFTP, remote.FTPS, remote.FTPSImplicit, remote.FTP}
@@ -477,7 +477,7 @@ func (sm *siteMgr) save() {
 		pw := sm.pass.Text()
 		if s.Logon == core.LogonNormal && pw != "" {
 			if err := core.Credentials.Set(s.CredentialTarget(), s.User, pw); err != nil {
-				sm.m.app.Alert(sm.d.Window, MsgError, "Could not save the password", "ShoreDrop could not store the password in "+core.CredentialStoreName+": "+err.Error())
+				sm.m.app.Alert(sm.d.Window, MsgError, "Could not save the password", "PortHawk could not store the password in "+core.CredentialStoreName+": "+err.Error())
 			}
 		} else {
 			core.Credentials.Delete(s.CredentialTarget())
@@ -812,7 +812,7 @@ func (sm *siteMgr) paint(c *Canvas, body Rect) {
 	c.FillRect(left, p.Window)
 	c.FillRect(Rect{left.W - 1, body.Y, 1, body.H}, p.Border)
 	c.Text("SAVED CONNECTIONS", d.F.Tiny, p.Text2, Rect{S(22), left.Y + S(114), S(200), S(28)}, AlignLeft)
-	c.Text(fmt.Sprintf("ShoreDrop v%s • %d connections", core.AppVersion, len(sm.store.Sites)), d.F.Small, p.Text2,
+	c.Text(fmt.Sprintf("PortHawk v%s • %d connections", core.AppVersion, len(sm.store.Sites)), d.F.Small, p.Text2,
 		Rect{S(22), left.Y + left.H - S(40), left.W - S(30), S(30)}, AlignLeft)
 	x0 := left.W + S(28)
 	c.Text("Connection Details", d.F.H1, p.TitleText, Rect{x0, body.Y + S(16), S(400), S(40)}, AlignLeft)

@@ -211,7 +211,7 @@ func measureWrap(f *Font, text string, w int) int {
 	return int(math.Ceil(float64(C.sd_wrap(nil, f.h, t, 0, 0, C.double(w), 0, 0, 0, 0, 0))))
 }
 
-// sfSymbols maps ShoreDrop icon ids to SF Symbols available on macOS 11.
+// sfSymbols maps PortHawk icon ids to SF Symbols available on macOS 11.
 var sfSymbols = map[rune]string{
 	icBack:       "chevron.backward",
 	icForward:    "chevron.forward",
