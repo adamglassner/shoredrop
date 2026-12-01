@@ -11,7 +11,7 @@ namespace PortHawk.Desktop.Controls;
 public sealed class LogView : Border
 {
     private readonly ActivityLog _log;
-    private readonly ListBox _list = new() { Background = Brushes.Transparent, BorderThickness = new Thickness(0), SelectionMode = SelectionMode.Multiple };
+    private readonly ListBox _list = new() { Classes = { "log" }, Background = Brushes.Transparent, BorderThickness = new Thickness(0), SelectionMode = SelectionMode.Multiple, Padding = new Thickness(0, 6) };
     private int _shown = -1;
 
     private static readonly FontFamily Mono = new("Menlo, DejaVu Sans Mono, Consolas, monospace");

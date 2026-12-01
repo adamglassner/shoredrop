@@ -53,6 +53,7 @@ public sealed class FilePane : Border
     private readonly TextBlock _overlayHead = new() { FontSize = 15, FontWeight = FontWeight.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _overlayText = new() { FontSize = 12.5, HorizontalAlignment = HorizontalAlignment.Center, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap };
     private readonly Grid _header;
+    private readonly DockPanel _pathRow = new() { Margin = new Thickness(10, 0, 10, 8) };
     private readonly List<Button> _toolButtons = new();
     private string _sortKey = "name";
     private bool _sortAsc = true;
@@ -88,7 +89,7 @@ public sealed class FilePane : Border
         tools.Children.Add(Tool("FolderPlus", "New folder", () => Command?.Invoke(this, "newfolder")));
         titleRow.Children.Add(tools);
 
-        var pathRow = new DockPanel { Margin = new Thickness(10, 0, 10, 8) };
+        var pathRow = _pathRow;
         DockPanel.SetDock(_filter, Dock.Right);
         _filter.Margin = new Thickness(6, 0, 0, 0);
         pathRow.Children.Add(_filter);
@@ -221,6 +222,7 @@ public sealed class FilePane : Border
         CurrentPath = "";
         _path.Text = "";
         _path.IsEnabled = _filter.IsEnabled = false;
+        _pathRow.IsVisible = _header.IsVisible = false;
         foreach (var b in _toolButtons) b.IsEnabled = false;
         ShowOverlay(icon, head, text);
         _footer.Text = "";
@@ -242,6 +244,7 @@ public sealed class FilePane : Border
         {
             _available = true;
             _path.IsEnabled = _filter.IsEnabled = true;
+            _pathRow.IsVisible = _header.IsVisible = true;
             foreach (var b in _toolButtons) b.IsEnabled = true;
         }
         path = IsRemote ? RemotePath.Normalize(path, CurrentPath.Length > 0 ? CurrentPath : HomePath) : LocalPath(path);

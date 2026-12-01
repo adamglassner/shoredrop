@@ -26,6 +26,13 @@ public sealed class FtpFs : IRemoteFs
     public bool IsSecure => _t.Protocol != "ftp";
     public string Description { get; private set; } = "FTP";
 
+    private static readonly System.Text.RegularExpressions.Regex Timing = new(@"\s*\[(<?\d+(\.\d+)?\s*(ms|s|m|h|d)|[\d.]+d)\]$");
+
+    private static string Tls(SslProtocols p) => p switch
+    {
+        SslProtocols.Tls13 => "TLS 1.3", SslProtocols.Tls12 => "TLS 1.2", _ => p.ToString().Replace("Tls", "TLS "),
+    };
+
     private AsyncFtpClient C => _c ?? throw new RemoteException("Not connected.");
 
     public async Task ConnectAsync(CancellationToken ct)
@@ -48,10 +55,14 @@ public sealed class FtpFs : IRemoteFs
         c.LegacyLogger = (level, msg) =>
         {
             if (string.IsNullOrWhiteSpace(msg)) return;
-            msg = msg.Trim();
-            if (msg.StartsWith("Command:", StringComparison.Ordinal)) _log.Add(LogKind.Command, msg[8..].Trim());
-            else if (msg.StartsWith("Response:", StringComparison.Ordinal)) _log.Add(LogKind.Response, msg[9..].Trim());
-            else if (level == FtpTraceLevel.Error) _log.Add(LogKind.Warning, msg);
+            foreach (var raw in msg.Split('\n'))
+            {
+                var line = Timing.Replace(raw.Trim(), "");
+                if (line.Length == 0) continue;
+                if (line.StartsWith("Command:", StringComparison.Ordinal)) _log.Add(LogKind.Command, line[8..].Trim());
+                else if (line.StartsWith("Response:", StringComparison.Ordinal)) _log.Add(LogKind.Response, line[9..].Trim());
+                else if (level == FtpTraceLevel.Error) _log.Add(LogKind.Warning, line);
+            }
         };
 
         _log.Info($"Connecting to {_t.Host}:{_t.EffectivePort} ({Protocols.Label(_t.Protocol)})…");
@@ -75,9 +86,9 @@ public sealed class FtpFs : IRemoteFs
         _c = c;
         try { Home = await c.GetWorkingDirectory(ct); } catch { Home = "/"; }
         if (string.IsNullOrEmpty(Home)) Home = "/";
-        Description = _t.Protocol == "ftp" ? "FTP (not encrypted)" : $"FTPS · {c.SslProtocol}";
+        Description = _t.Protocol == "ftp" ? "FTP (not encrypted)" : $"FTPS · {Tls(c.SslProtocol)}";
         if (_t.Protocol == "ftp") _log.Warn($"Connected to {_t.Host}. Plain FTP is not encrypted: passwords and files travel as readable text.");
-        else _log.Success($"Connected to {_t.Host}, encrypted with {c.SslProtocol}.");
+        else _log.Success($"Connected to {_t.Host}, encrypted with {Tls(c.SslProtocol)}.");
     }
 
     /// <summary>On FluentFTP's thread during the TLS handshake; the question to the person goes to the UI.</summary>

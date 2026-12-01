@@ -19,9 +19,9 @@ public partial class MainWindow
 {
     // quick connect
     private readonly ComboBox _qcProto = new() { Classes = { "qc" }, Width = 104, ItemsSource = Protocols.All.Select(p => p.Id == "ftpsi" ? "FTPS (implicit)" : p.Id == "ftps" ? "FTPS" : p.Label).ToList() };
-    private readonly TextBox _qcHost = new() { Classes = { "qc" }, Watermark = "Server", MinWidth = 150 };
-    private readonly TextBox _qcUser = new() { Classes = { "qc" }, Watermark = "User", Width = 130 };
-    private readonly TextBox _qcPass = new() { Classes = { "qc" }, Watermark = "Password", Width = 130, PasswordChar = '•' };
+    private readonly TextBox _qcHost = new() { Classes = { "qc" }, Watermark = "Server", MinWidth = 90 };
+    private readonly TextBox _qcUser = new() { Classes = { "qc" }, Watermark = "User", MinWidth = 60, MaxWidth = 170 };
+    private readonly TextBox _qcPass = new() { Classes = { "qc" }, Watermark = "Password", MinWidth = 60, MaxWidth = 170, PasswordChar = '•' };
     private readonly TextBox _qcPort = new() { Classes = { "qc" }, Watermark = "Port", Width = 66 };
     private readonly Button _qcConnect = new() { Classes = { "primary" }, Height = 32, Padding = new Thickness(14, 0), VerticalContentAlignment = VerticalAlignment.Center };
     private Grid? _qcRow;
@@ -54,7 +54,7 @@ public partial class MainWindow
         _qcProto.SelectionChanged += (_, _) => _qcPort.Watermark = Protocols.All[Math.Max(0, _qcProto.SelectedIndex)].Port.ToString();
         _qcPort.Watermark = Protocols.All[Math.Max(0, _qcProto.SelectedIndex)].Port.ToString();
         ToolTip.SetTip(_qcHost, "Server name or address — you can paste sftp://user@host:port");
-        _qcRow = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto,Auto,Auto,Auto"), ColumnSpacing = 6, VerticalAlignment = VerticalAlignment.Center };
+        _qcRow = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,2.2*,*,*,Auto,Auto"), ColumnSpacing = 6, VerticalAlignment = VerticalAlignment.Center };
         int c = 0;
         foreach (var ctl in new Control[] { _qcProto, _qcHost, _qcUser, _qcPass, _qcPort, _qcConnect })
         {

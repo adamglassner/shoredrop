@@ -160,6 +160,10 @@
     <Style Selector="ListBox.files ListBoxItem.drop /template/ ContentPresenter#PART_ContentPresenter">
         <Setter Property="Background" Value="{DynamicResource AccentSoft}"/>
     </Style>
+    <Style Selector="ListBox.log ListBoxItem">
+        <Setter Property="Padding" Value="10,2"/>
+        <Setter Property="MinHeight" Value="0"/>
+    </Style>
     <Style Selector="ListBox.queue ListBoxItem">
         <Setter Property="Padding" Value="0"/>
         <Setter Property="MinHeight" Value="0"/>
