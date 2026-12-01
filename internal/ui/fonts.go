@@ -11,7 +11,7 @@ type Fonts struct {
 	Title                    *Font // pane titles
 	H1                       *Font // dialog headings
 	Brand                    *Font // "PortHawk"
-	BrandSub                 *Font // "v1.1.0", "Site Manager"
+	BrandSub                 *Font // "v1.2.0", "Site Manager"
 	Mono                     *Font
 	Icon, IconSmall, IconBig *Font
 	Menu                     *Font

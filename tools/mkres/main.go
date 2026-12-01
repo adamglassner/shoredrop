@@ -31,7 +31,7 @@ func main() {
 	name := flag.String("name", "PortHawk", "product name")
 	desc := flag.String("desc", "PortHawk", "file description")
 	file := flag.String("file", "PortHawk.exe", "original file name")
-	version := flag.String("version", "1.1.0", "version x.y.z")
+	version := flag.String("version", "1.2.0", "version x.y.z")
 	flag.Parse()
 
 	var images [][]byte

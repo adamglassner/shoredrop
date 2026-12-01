@@ -58,6 +58,16 @@ type Palette struct {
 	Shadow    Color
 	Logo      Color
 	Track     Color // progress / slider track
+
+	// Hawkline sidebar (the dark Bytehawk Studio sidebar shared by the
+	// Hawk apps); it stays dark in both light and dark mode.
+	Side      Color // sidebar background
+	SideHover Color
+	SideSel   Color // selected navigation item
+	SideCard  Color // cards and the search box on the sidebar
+	SideText  Color
+	SideMuted Color
+	SideHi    Color // selected icons, highlights
 }
 
 // Light and Dark palettes, derived from the PortHawk design screenshots.
@@ -101,6 +111,14 @@ var Light = Palette{
 	Shadow:    Color{0, 0, 0, 40},
 	Logo:      hex(0x028A8E),
 	Track:     hex(0xE1E6E9),
+
+	Side:      hex(0x10262B),
+	SideHover: hex(0x18343A),
+	SideSel:   hex(0x1F424A),
+	SideCard:  hex(0x18343A),
+	SideText:  hex(0xFFFFFF),
+	SideMuted: hex(0xAFC8CD),
+	SideHi:    hex(0x4FD6CB),
 }
 
 var Dark = Palette{
@@ -143,6 +161,14 @@ var Dark = Palette{
 	Shadow:    Color{0, 0, 0, 110},
 	Logo:      hex(0x22C3BC),
 	Track:     hex(0x343A41),
+
+	Side:      hex(0x0A1619),
+	SideHover: hex(0x132429),
+	SideSel:   hex(0x1A3238),
+	SideCard:  hex(0x132429),
+	SideText:  hex(0xFFFFFF),
+	SideMuted: hex(0xA4BEC3),
+	SideHi:    hex(0x4FD6CB),
 }
 
 func luminance(c Color) float64 {

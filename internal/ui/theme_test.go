@@ -37,6 +37,16 @@ func TestReadable(t *testing.T) {
 			{"Logo on Window", p.Logo, p.Window, 3},
 			{"Accent on Surface (UI)", p.Accent, p.Surface, 3},
 			{"BorderStr on Sunken (UI)", p.BorderStr, p.Sunken, 1.3},
+			{"SideText on Side", p.SideText, p.Side, 7},
+			{"SideText on SideSel", p.SideText, p.SideSel, 7},
+			{"SideMuted on Side", p.SideMuted, p.Side, 4.5},
+			{"SideMuted on SideHover", p.SideMuted, p.SideHover, 4.5},
+			{"SideMuted on SideSel", p.SideMuted, p.SideSel, 4.5},
+			{"SideMuted on SideCard", p.SideMuted, p.SideCard, 4.5},
+			{"SideHi on SideSel (UI)", p.SideHi, p.SideSel, 3},
+			{"Logo on Side (UI)", p.SideHi, p.Side, 3},
+			{"AccentText on Accent (sidebar button)", p.AccentText, p.Accent, 4.5},
+			{"Accent button on Side (UI)", p.Accent, p.Side, 2},
 		}
 		for _, x := range pairs {
 			if c := Contrast(x.fg, x.bg); c < x.min {

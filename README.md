@@ -1,6 +1,6 @@
-# PortHawk 1.1.0
+# PortHawk 1.2.0
 
-*Formerly ShoreDrop. Installing PortHawk 1.1.0 replaces an existing ShoreDrop install and keeps its settings, sites and saved passwords.*
+*Formerly ShoreDrop. Installing PortHawk 1.1.0 or later replaces an existing ShoreDrop install and keeps its settings, sites and saved passwords.*
 
 A modern FTP, FTPS and SFTP client for Windows and macOS (Apple Silicon) with a
 dual-pane browser, transfer queue, site manager, synchronized browsing and full
@@ -30,7 +30,7 @@ certificate removes this; see below.)
 
 ## Install on macOS (Apple Silicon, macOS 11 Big Sur or later)
 
-1. Unzip **PortHawk-1.1.0-macOS-arm64.zip** and drag **PortHawk.app** into **Applications**.
+1. Unzip **PortHawk-1.2.0-macOS-arm64.zip** and drag **PortHawk.app** into **Applications**.
 2. The app is ad-hoc signed, not notarized by Apple, so the first launch is blocked.
    Allow it once, either way:
    - **System Settings › Privacy & Security**, scroll down to "PortHawk was blocked…"
@@ -72,7 +72,7 @@ On a Mac (Apple Silicon) with Go 1.24+ and the Xcode Command Line Tools
 ```
 
 This writes `build/mac/PortHawk.app` (ad-hoc signed with `codesign`) and
-`build/PortHawk-1.1.0-macOS-arm64.zip`.
+`build/PortHawk-1.2.0-macOS-arm64.zip`.
 
 The same script cross-compiles from Linux with clang/lld and a macOS SDK:
 `MACOS_SDK=/path/to/MacOSX14.5.sdk ./build-mac.sh` (it signs with
@@ -81,6 +81,16 @@ The same script cross-compiles from Linux with clang/lld and a macOS SDK:
 To ship without the Gatekeeper prompt, sign with a Developer ID certificate and
 notarize, for example `codesign --deep --options runtime --sign "Developer ID Application: …"`
 followed by `xcrun notarytool submit … --wait` and `xcrun stapler staple PortHawk.app`.
+
+## Two interfaces
+
+- **Hawkline** (default since 1.2.0): the Bytehawk Studio look shared with the other Hawk apps — a dark sidebar with
+  New connection, site search, **Files**, **Transfers** and **Activity log** pages, your saved sites, a connection and
+  transfer status card, and quick switches for the interface, light/dark mode and Settings.
+- **Classic**: the original PortHawk layout with the header, menu bar and the transfer queue under the file panes.
+
+Switch from the sidebar (**Classic interface**), **View › Hawkline / Classic Interface**, or **Settings › Appearance**.
+The choice is remembered.
 
 ## Features
 

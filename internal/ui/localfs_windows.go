@@ -233,3 +233,5 @@ const shortcutHelp = "F5 / Ctrl+R    Refresh\n" +
 	"Ctrl+T         Toggle light / dark\n" +
 	"Ctrl+,         Settings"
 const siteManagerKey = "Ctrl+S"
+
+func macShortcutLabel(s string) string { return s }
