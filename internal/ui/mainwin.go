@@ -84,6 +84,12 @@ type MainWindow struct {
 	// layout rects
 	rHeader, rMenu, rQC, rPanes, rBottom, rStatus Rect
 
+	// Hawkline interface
+	page                             int
+	sidebar                          *sidebar
+	btnMore, btnCopyLog, btnClearLog *Button
+	rPageHead                        Rect
+
 	seen          map[int64]core.Status
 	refreshLocal  bool
 	refreshRemote bool
@@ -320,6 +326,12 @@ func newMainWindow(a *App, s *core.Settings) *MainWindow {
 	}
 	w.Add(m.splitV, m.splitH)
 
+	m.sidebar = newSidebar(m)
+	m.btnMore = NewIconButton(w, icMore, func() { m.openMenu(0) })
+	m.btnCopyLog = &Button{Base: Base{W: w}, Text: "Copy log", Icon: icCopy, Style: BtnSecondary, OnClick: func() { setClipboardText(m.logView.Text()) }}
+	m.btnClearLog = &Button{Base: Base{W: w}, Text: "Clear log", Icon: icClear, Style: BtnSecondary, OnClick: m.log.Clear}
+	w.Add(m.sidebar, m.btnMore, m.btnCopyLog, m.btnClearLog)
+
 	m.buildMenus()
 	if nativeMenuBar {
 		m.setupNativeMenus()
@@ -398,6 +410,22 @@ func (m *MainWindow) layout() {
 	if w.Maximized() {
 		m.btnMax.Icon = icRestore
 	}
+	if m.hawkline() {
+		m.layoutHawkline()
+		return
+	}
+	// Classic interface: hide the Hawkline-only parts, show the classic ones
+	m.sidebar.Show(false)
+	for _, b := range []*Button{m.btnMore, m.btnCopyLog, m.btnClearLog} {
+		b.Show(false)
+	}
+	m.btnTheme.Show(true)
+	m.btnGear.Show(true)
+	m.tabs.Show(true)
+	m.splitH.Show(true)
+	m.splitV.Show(true)
+	m.local.show(true)
+	m.remote.show(true)
 	headerH := S(72)
 	m.rHeader = Rect{0, 0, W, headerH}
 	w.CaptionH = headerH + S(4)
@@ -527,6 +555,10 @@ func (m *MainWindow) layoutQC() {
 // ---------------------------------------------------------------- painting
 
 func (m *MainWindow) paint(c *Canvas) {
+	if m.hawkline() {
+		m.paintHawkline(c)
+		return
+	}
 	p := c.P
 	w := m.w
 	S := w.S
@@ -621,7 +653,7 @@ func (m *MainWindow) paintStatus(c *Canvas) {
 	S := w.S
 	r := m.rStatus
 	c.FillRect(r, p.Surface2)
-	c.FillRect(Rect{0, r.Y, r.W, 1}, p.Border)
+	c.FillRect(Rect{r.X, r.Y, r.W, 1}, p.Border)
 	col := p.Text3
 	switch m.statusKind {
 	case stOK:
@@ -633,14 +665,14 @@ func (m *MainWindow) paintStatus(c *Canvas) {
 	case stError:
 		col = p.Danger
 	}
-	x := S(18)
+	x := r.X + S(18)
 	if m.statusKind == stOK {
 		drawCheckCircle(c, x-S(2), r.Y+(r.H-S(16))/2, S(16), p.Success, p.Surface2)
 	} else {
 		drawStatusDot(c, x+S(5), r.Y+r.H/2, col)
 	}
 	st := m.q.Stats()
-	right := r.W - S(16)
+	right := r.X + r.W - S(16)
 	ver := "PortHawk v" + core.AppVersion
 	vw := w.F.Small.Measure(ver)
 	c.Text(ver, w.F.Small, p.Text3, Rect{right - vw, r.Y, vw, r.H}, AlignLeft)
@@ -792,8 +824,11 @@ func (m *MainWindow) viewMenu() []MenuItem {
 		{Label: "Filter Files", Shortcut: "Ctrl+F", Icon: icSearch, Action: func() { m.w.SetFocusWidget(m.active.filter) }},
 		{Label: "Go to Folder", Shortcut: "Ctrl+L", Icon: icFolder, Action: func() { m.w.SetFocusWidget(m.active.path); m.active.path.SelectAll() }},
 		Sep,
-		{Label: "Transfer Queue", Checked: m.tabs.Selected == 0, Action: func() { m.tabs.Selected = 0; m.layout() }},
-		{Label: "Transfer Log", Checked: m.tabs.Selected == 1, Action: func() { m.tabs.Selected = 1; m.layout() }},
+		{Label: "Transfer Queue", Checked: m.showingQueue(), Action: func() { m.showQueue() }},
+		{Label: "Transfer Log", Checked: m.showingLog(), Action: func() { m.showLog() }},
+		Sep,
+		{Label: "Hawkline Interface", Checked: m.hawkline(), Action: func() { m.setInterface("hawkline") }},
+		{Label: "Classic Interface", Checked: !m.hawkline(), Action: func() { m.setInterface("classic") }},
 	}
 }
 
@@ -898,6 +933,7 @@ func (m *MainWindow) sessionMenu() {
 }
 
 func (m *MainWindow) focusQuickConnect() {
+	m.page = pageFiles
 	m.qcMode = true
 	m.layout()
 	m.w.SetFocusWidget(m.qcHost)
@@ -1044,6 +1080,38 @@ func (m *MainWindow) deleteCommand() {
 		return
 	}
 	m.deleteSelected(m.active)
+}
+
+func (m *MainWindow) showingQueue() bool {
+	if m.hawkline() {
+		return m.page == pageTransfers
+	}
+	return m.tabs.Selected == 0
+}
+
+func (m *MainWindow) showingLog() bool {
+	if m.hawkline() {
+		return m.page == pageLog
+	}
+	return m.tabs.Selected == 1
+}
+
+func (m *MainWindow) showQueue() {
+	m.tabs.Selected = 0
+	if m.hawkline() {
+		m.setPage(pageTransfers)
+		return
+	}
+	m.layout()
+}
+
+func (m *MainWindow) showLog() {
+	m.tabs.Selected = 1
+	if m.hawkline() {
+		m.setPage(pageLog)
+		return
+	}
+	m.layout()
 }
 
 func (m *MainWindow) toggleHidden() {

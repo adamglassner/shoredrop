@@ -27,7 +27,8 @@ type WindowState struct {
 
 // Settings are the user's preferences.
 type Settings struct {
-	Theme           string `json:"theme"` // "light", "dark" or "system"
+	Theme           string `json:"theme"`     // "light", "dark" or "system"
+	Interface       string `json:"interface"` // "hawkline" (Bytehawk sidebar) or "classic" (menu bar)
 	DefaultProtocol string `json:"defaultProtocol"`
 	TimeoutSec      int    `json:"timeoutSec"`
 	MaxTransfers    int    `json:"maxTransfers"`
@@ -60,6 +61,7 @@ func DefaultSettings() Settings {
 	}
 	return Settings{
 		Theme:           "system",
+		Interface:       "hawkline",
 		DefaultProtocol: "sftp",
 		TimeoutSec:      30,
 		MaxTransfers:    4,
@@ -144,6 +146,9 @@ func LoadSettings() Settings {
 	case "light", "dark", "system":
 	default:
 		s.Theme = "system"
+	}
+	if s.Interface != "classic" {
+		s.Interface = "hawkline"
 	}
 	if s.FTPMode != "active" {
 		s.FTPMode = "passive"

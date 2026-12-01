@@ -85,6 +85,7 @@ type settingsDlg struct {
 	syncDef              *Toggle
 	theme                *Segmented
 	theme2               *Segmented
+	iface                *Segmented
 	ftpMode              *Segmented
 	keepAlive            *Toggle
 	warnFTP              *Toggle
@@ -132,6 +133,12 @@ func (m *MainWindow) openSettings() {
 	}
 	sd.theme = NewSegmented(w, []string{"Light", "Dark", "System"}, themeIdx[sd.s.Theme], setTheme)
 	sd.theme2 = NewSegmented(w, []string{"Light", "Dark", "Follow System"}, themeIdx[sd.s.Theme], setTheme)
+	sd.iface = NewSegmented(w, []string{"Hawkline", "Classic"}, map[bool]int{true: 1, false: 0}[sd.s.Interface == "classic"], func(i int) {
+		sd.s.Interface = []string{"hawkline", "classic"}[i]
+		// preview immediately; Cancel restores the previous layout
+		m.S.Interface = sd.s.Interface
+		m.layout()
+	})
 	sd.ftpMode = NewSegmented(w, []string{"Passive (recommended)", "Active"}, map[bool]int{true: 1, false: 0}[sd.s.FTPMode == "active"], func(i int) {
 		sd.s.FTPMode = []string{"passive", "active"}[i]
 	})
@@ -170,7 +177,7 @@ func (m *MainWindow) openSettings() {
 		{sd.defProto, sd.timeout, sd.slider, sd.resume, sd.syncDef, sd.theme},
 		{sd.ftpMode, sd.keepAlive},
 		{sd.dlDir, sd.dlBrowse, sd.upDir, sd.exists, sd.confirm, sd.hidden},
-		{sd.theme2},
+		{sd.theme2, sd.iface},
 		{sd.warnFTP, sd.forgetKeys, sd.forgetPw},
 		{sd.openCfg},
 	}
@@ -178,6 +185,13 @@ func (m *MainWindow) openSettings() {
 		w.Add(pg...)
 	}
 	prevTheme := m.S.Theme
+	prevIface := m.S.Interface
+	restore := func() {
+		m.app.S.Theme = prevTheme
+		m.app.applyTheme()
+		m.S.Interface = prevIface
+		m.layout()
+	}
 	d.AddButton("Reset to defaults", BtnSecondary, func() bool {
 		if !m.app.Confirm(w, "Reset all settings?", "Every preference returns to its default. Saved sites and passwords are not affected.", "Reset", true) {
 			return false
@@ -187,12 +201,12 @@ func (m *MainWindow) openSettings() {
 		*m.S = def
 		m.S.Save()
 		m.app.applyTheme()
+		m.layout()
 		m.q.Dispatch()
 		return true
 	})
 	d.AddButton("Cancel", BtnSecondary, func() bool {
-		m.app.S.Theme = prevTheme
-		m.app.applyTheme()
+		restore()
 		return true
 	})
 	d.AddButton("Save", BtnPrimary, func() bool {
@@ -218,6 +232,7 @@ func (m *MainWindow) openSettings() {
 			m.app.Alert(w, MsgError, "Could not save settings", err.Error())
 		}
 		m.app.applyTheme()
+		m.layout()
 		m.q.Dispatch()
 		if hiddenChanged {
 			m.refreshAll()
@@ -228,8 +243,7 @@ func (m *MainWindow) openSettings() {
 	d.DefaultBtn = 2
 	d.OnClose = func() bool {
 		if d.Result == -1 { // closed with X or Esc: same as Cancel
-			m.app.S.Theme = prevTheme
-			m.app.applyTheme()
+			restore()
 		}
 		return true
 	}
@@ -305,6 +319,8 @@ func (sd *settingsDlg) layout(body Rect) {
 		add("Show hidden files", hiddenFilesHint, sd.hidden, S(48), false)
 	case 3:
 		add("Theme", "Choose light, dark, or follow the "+osName+" setting. The choice is remembered.", sd.theme2, S(420), true)
+		y += S(66) + S(170) + S(10)
+		add("Interface", "Hawkline: the Bytehawk sidebar look. Classic: the original menu-bar layout.", sd.iface, S(300), true)
 	case 4:
 		add("Warn before connecting with plain FTP", "Plain FTP sends passwords and files unencrypted", sd.warnFTP, S(48), false)
 		y += S(100)

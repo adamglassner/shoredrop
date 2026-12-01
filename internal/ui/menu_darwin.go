@@ -289,3 +289,29 @@ func macMenuItems(items []MenuItem) []MenuItem {
 	}
 	return out
 }
+
+// macShortcutLabel shows a Windows shortcut label with the Mac symbols,
+// e.g. "Ctrl+Shift+N" → "⇧⌘N".
+func macShortcutLabel(s string) string {
+	mac := macShortcut(s)
+	if mac == "" {
+		return ""
+	}
+	parts := strings.Split(mac, "+")
+	key := parts[len(parts)-1]
+	out := ""
+	for _, p := range []struct{ name, sym string }{{"Control", "⌃"}, {"Alt", "⌥"}, {"Shift", "⇧"}, {"Cmd", "⌘"}} {
+		for _, q := range parts[:len(parts)-1] {
+			if q == p.name {
+				out += p.sym
+			}
+		}
+	}
+	switch key {
+	case "Backspace":
+		key = "⌫"
+	case "Up":
+		key = "↑"
+	}
+	return out + strings.ToUpper(key)
+}

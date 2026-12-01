@@ -31,6 +31,7 @@ type Pane struct {
 	entries map[string]remote.Entry
 
 	pendingSelect string
+	hidden        bool
 }
 
 // Navigation modes.
@@ -147,7 +148,22 @@ func (p *Pane) count() int {
 	return n
 }
 
+// show hides or shows the whole pane (the Hawkline interface shows the panes
+// only on its Files page).
+func (p *Pane) show(v bool) {
+	p.hidden = !v
+	p.list.Show(v)
+	p.path.Show(v)
+	p.filter.Show(v)
+	for _, b := range []*Button{p.btnBack, p.btnFwd, p.btnUp, p.btnRefresh} {
+		b.Show(v)
+	}
+}
+
 func (p *Pane) paint(c *Canvas) {
+	if p.hidden {
+		return
+	}
 	pl := c.P
 	S := p.w.S
 	r := p.rect
