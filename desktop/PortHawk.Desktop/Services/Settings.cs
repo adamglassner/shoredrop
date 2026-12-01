@@ -70,7 +70,7 @@ public sealed class AppSettings
     public int LastPort { get; set; }
     public string LastProtocol { get; set; } = "";
     public string LastLocalDir { get; set; } = "";
-    public WindowState Window { get; set; } = new();
+    public WindowPlacement Window { get; set; } = new();
     public bool CheckForUpdates { get; set; } = true;
     public DateTime LastUpdateCheck { get; set; }
 
@@ -96,7 +96,7 @@ public sealed class AppSettings
     }
 }
 
-public sealed class WindowState
+public sealed class WindowPlacement
 {
     [JsonPropertyName("X")] public int X { get; set; }
     [JsonPropertyName("Y")] public int Y { get; set; }

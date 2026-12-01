@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
+using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Shapes;
 using Avalonia.Media;
 using Avalonia.Threading;
@@ -172,7 +173,7 @@ public partial class MainWindow : Window
         SettingsService.Commit();
     }
 
-    internal void ToggleTheme() => SetTheme(Theme.IsDark ? "light" : "dark");
+    internal void ToggleTheme() => SetTheme(Services.Theme.IsDark ? "light" : "dark");
 
     private void ToggleHidden()
     {
