@@ -166,7 +166,8 @@ public sealed class SftpFs : IRemoteFs
     public Task DeleteFileAsync(string path, CancellationToken ct) => Run(() => C.DeleteFile(path), ct);
     public Task DeleteDirAsync(string path, CancellationToken ct) => Run(() => C.DeleteDirectory(path), ct);
     public Task RenameAsync(string from, string to, CancellationToken ct) => Run(() => C.RenameFile(from, to), ct);
-    public Task ChmodAsync(string path, int mode, CancellationToken ct) => Run(() => C.ChangePermissions(path, (short)mode), ct);
+    public Task ChmodAsync(string path, int mode, CancellationToken ct) => // SSH.NET takes the octal digits as a number: 755
+        Run(() => C.ChangePermissions(path, short.Parse(Convert.ToString(mode & 0x1FF, 8))), ct);
     public Task NoopAsync(CancellationToken ct) => Run(() => { _ = C.WorkingDirectory; C.GetAttributes("."); }, ct);
 
     public Task DownloadAsync(string remote, Stream dest, long offset, Action<long> progress, CancellationToken ct) => Run(() =>
