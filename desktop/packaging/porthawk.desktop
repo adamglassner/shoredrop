@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=PortHawk
+GenericName=File Transfer
+Comment=Transfer files with SFTP, FTPS and FTP servers
+Exec=PortHawk
+Icon=porthawk
+Terminal=false
+Categories=Network;FileTransfer;
+Keywords=sftp;ftp;ftps;ssh;upload;download;server;
+StartupWMClass=PortHawk

@@ -14,7 +14,7 @@ import (
 
 const (
 	AppName    = "PortHawk"
-	AppVersion = "1.2.0"
+	AppVersion = "5.0.0"
 )
 
 // WindowState remembers the main window layout.

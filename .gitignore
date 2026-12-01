@@ -5,3 +5,6 @@ testsrv/root/
 testsrv/froot*/
 testsrv/ftp.key
 testsrv/ftp.crt
+dist-desktop/
+desktop/**/bin/
+desktop/**/obj/

@@ -1,17 +1,19 @@
-# PortHawk 1.2.0
+# PortHawk 5.0.0 — the Hawkline version
 
 *Formerly ShoreDrop. Installing PortHawk 1.1.0 or later replaces an existing ShoreDrop install and keeps its settings, sites and saved passwords.*
 
-A modern FTP, FTPS and SFTP client for Windows and macOS (Apple Silicon) with a
+A modern FTP, FTPS and SFTP client for **Windows, macOS and Linux** with a
 dual-pane browser, transfer queue, site manager, synchronized browsing and full
 light/dark themes.
 
-PortHawk is a native application written in Go with **no third-party
-dependencies**: the SSH/SFTP and FTP/FTPS protocol code, the UI toolkit, the icon
-and the installer are all in this repository. On Windows it is a single
-self-contained `PortHawk.exe` (Win32 + GDI+); on macOS it is `PortHawk.app`
-(AppKit, Core Graphics and Core Text). Users don't need Python, Node, .NET or
-anything else installed.
+- **Windows:** a native application written in Go with no third-party dependencies (the SSH/SFTP and FTP/FTPS
+  protocol code, the UI toolkit, the icon and the installer are all in this repository): a single self-contained
+  `PortHawk.exe` (Win32 + GDI+).
+- **macOS and Linux (since 5.0.0):** the Avalonia app in `desktop/PortHawk.Desktop` (.NET 10, self-contained; SSH.NET
+  for SFTP and FluentFTP for FTP/FTPS), with the same Hawkline and Classic interfaces. It reads the same
+  `settings.json`, `sites.json` and `trust.json` as the native app. What's new: [CHANGELOG-desktop.md](CHANGELOG-desktop.md).
+
+All versions share one version number and one GitHub release.
 
 ## Install on Windows
 
@@ -28,9 +30,10 @@ Because the exe isn't code-signed, Windows SmartScreen may show "Windows protect
 your PC" the first time; click **More info › Run anyway**. (Signing with a code-signing
 certificate removes this; see below.)
 
-## Install on macOS (Apple Silicon, macOS 11 Big Sur or later)
+## Install on macOS (macOS 11 Big Sur or later)
 
-1. Unzip **PortHawk-1.2.0-macOS-arm64.zip** and drag **PortHawk.app** into **Applications**.
+1. Open **PortHawk-5.0.0-macOS-arm64.dmg** (Apple Silicon) or **-macOS-x64.dmg** (Intel) and drag **PortHawk** into
+   **Applications**. (The .zip files are the same app, used by the Bytehawk Studio Launcher.)
 2. The app is ad-hoc signed, not notarized by Apple, so the first launch is blocked.
    Allow it once, either way:
    - **System Settings › Privacy & Security**, scroll down to "PortHawk was blocked…"
@@ -43,6 +46,28 @@ certificate removes this; see below.)
 
 Settings live in `~/Library/Application Support/PortHawk`. To uninstall, drag the app to
 the Trash (and delete that folder to remove settings).
+
+## Install on Linux (x64)
+
+- **PortHawk-5.0.0-linux-x64.AppImage:** `chmod +x` it and run it. Works on most distributions.
+- **PortHawk-5.0.0-linux-x64.tar.gz:** unpack anywhere and run `PortHawk`; `install-menu-entry.sh` adds it to your
+  applications menu.
+
+Saved passwords go to your desktop keyring (GNOME Keyring or KWallet) through `secret-tool` (package `libsecret-tools`
+on Debian/Ubuntu). Without it PortHawk keeps passwords only until it closes. Settings live in `~/.config/PortHawk`.
+
+## Build for macOS and Linux (Avalonia)
+
+With the .NET 10 SDK:
+
+```sh
+desktop/packaging/build-linux.sh 5.0.0 linux-x64     # AppImage + tar.gz in dist-desktop/
+desktop/packaging/build-mac.sh 5.0.0 osx-arm64       # on a Mac: .app, .zip and .dmg (also osx-x64)
+dotnet run --project desktop/PortHawk.Desktop        # run from source
+```
+
+`PortHawk --self-test results.txt [screenshots]` runs the built-in checks (CI runs it on Linux and macOS against
+local FTP, FTPS and SFTP servers).
 
 ## Build on Windows
 
@@ -62,9 +87,9 @@ To build from Linux or macOS instead, run `./build.sh` (same outputs).
 Optional code signing: `signtool sign /fd SHA256 /a /tr http://timestamp.digicert.com /td SHA256 build\PortHawk.exe`
 before building the installer, then sign `build\PortHawk-Setup.exe` as well.
 
-## Build for macOS
+## Build the native macOS app (before 5.0.0)
 
-On a Mac (Apple Silicon) with Go 1.24+ and the Xcode Command Line Tools
+The Go/AppKit Mac build is still in the repository. On a Mac (Apple Silicon) with Go 1.24+ and the Xcode Command Line Tools
 (`xcode-select --install`):
 
 ```sh
@@ -72,7 +97,7 @@ On a Mac (Apple Silicon) with Go 1.24+ and the Xcode Command Line Tools
 ```
 
 This writes `build/mac/PortHawk.app` (ad-hoc signed with `codesign`) and
-`build/PortHawk-1.2.0-macOS-arm64.zip`.
+`build/PortHawk-5.0.0-macOS-arm64.zip`.
 
 The same script cross-compiles from Linux with clang/lld and a macOS SDK:
 `MACOS_SDK=/path/to/MacOSX14.5.sdk ./build-mac.sh` (it signs with
@@ -84,7 +109,7 @@ followed by `xcrun notarytool submit … --wait` and `xcrun stapler staple PortH
 
 ## Two interfaces
 
-- **Hawkline** (default since 1.2.0): the Bytehawk Studio look shared with the other Hawk apps — a dark sidebar with
+- **Hawkline** (default since 1.2.0, on every platform since 5.0.0): the Bytehawk Studio look shared with the other Hawk apps — a dark sidebar with
   New connection, site search, **Files**, **Transfers** and **Activity log** pages, your saved sites, a connection and
   transfer status card, and quick switches for the interface, light/dark mode and Settings.
 - **Classic**: the original PortHawk layout with the header, menu bar and the transfer queue under the file panes.

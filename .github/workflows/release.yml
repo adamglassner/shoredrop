@@ -1,8 +1,9 @@
 name: Build, test and release
 
-# Every push and pull request: build the Windows exe + installer and the macOS
-# app, run the tests, and start both apps on real Windows and macOS machines
-# to check they open (screenshots are kept as run artifacts).
+# Every push and pull request: build the Windows exe + installer (Go) and the
+# macOS and Linux apps (Avalonia, desktop/), run the tests, start the Windows
+# app on a real machine and run the desktop self-test on Linux (Xvfb) and
+# macOS against local FTP/FTPS/SFTP servers.
 # Pushes to main (and manual runs) then publish GitHub Release v<AppVersion>
 # with the downloads. If that release already exists its files are replaced
 # and it is marked as the latest full release, which is what the Bytehawk
@@ -10,7 +11,7 @@ name: Build, test and release
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'feature/**']
   pull_request:
   workflow_dispatch:
 
@@ -173,74 +174,146 @@ jobs:
           path: screenshots/
           if-no-files-found: ignore
 
-  macos:
-    runs-on: macos-latest # Apple Silicon
+  # ------------------------------------------------------------------ macOS and Linux (Avalonia, desktop/)
+  linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    outputs:
+      version: ${{ steps.v.outputs.version }}
     steps:
       - uses: actions/checkout@v4
-
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
       - uses: actions/setup-go@v5
         with:
           go-version: '1.24.x'
-
-      - name: Build PortHawk.app
-        run: ./build-mac.sh
-
-      - name: Smoke test (starts in light and dark)
+      - name: Same version as the Windows app
+        id: v
         run: |
-          set -e
-          mkdir -p screenshots
-          data="$HOME/Library/Application Support/PortHawk"
-          mkdir -p "$data"
-          echo "## macOS smoke test" >> "$GITHUB_STEP_SUMMARY"
-          for combo in hawkline-dark-files hawkline-light-log classic-light-files; do
-            IFS=- read -r iface theme page <<< "$combo"
-            export PORTHAWK_PAGE=$page
-            printf '{"theme":"%s","interface":"%s"}' "$theme" "$iface" > "$data/settings.json"
-            build/mac/PortHawk.app/Contents/MacOS/PortHawk > "screenshots/mac-$combo.log" 2>&1 &
-            pid=$!
-            sleep 12
-            if ! kill -0 $pid 2>/dev/null; then
-              cat "screenshots/mac-$combo.log"
-              echo "PortHawk exited during startup ($combo)"
-              exit 1
-            fi
-            if screencapture -x -t jpg "screenshots/mac-$combo.jpg"; then
-              sips -Z 1600 "screenshots/mac-$combo.jpg" >/dev/null 2>&1 || true
-              echo "SCREENSHOT-BEGIN mac-$combo"
-              base64 -i "screenshots/mac-$combo.jpg" | tr -d '\n'; echo
-              echo "SCREENSHOT-END"
-            else
-              echo "screenshot not available"
-            fi
-            kill $pid || true
-            sleep 2
-            echo "- **$combo**: started and ran 12 s" >> "$GITHUB_STEP_SUMMARY"
-          done
-          if [ -f "$data/crash.log" ]; then cat "$data/crash.log"; exit 1; fi
-
+          w=$(grep -oP 'AppVersion\s*=\s*"\K[^"]+' internal/core/config.go)
+          d=$(grep -oP '(?<=<Version>)[^<]+' desktop/PortHawk.Desktop/PortHawk.Desktop.csproj | head -1)
+          echo "Windows $w, macOS/Linux $d"
+          [ "$w" = "$d" ] || { echo "::error::desktop/PortHawk.Desktop has version $d but the Windows app has $w. Keep them the same."; exit 1; }
+          grep -q "^## $d " CHANGELOG-desktop.md || { echo "::error::CHANGELOG-desktop.md has no '## $d' section."; exit 1; }
+          echo "version=$d" >> "$GITHUB_OUTPUT"
+      - name: Build (AppImage + tar.gz)
+        run: |
+          set -o pipefail
+          mkdir -p logs
+          desktop/packaging/build-linux.sh ${{ steps.v.outputs.version }} linux-x64 2>&1 | tee logs/build-linux.log
+      - name: Test servers (FTP/FTPS and OpenSSH SFTP on 127.0.0.1)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libice6 libsm6 libfontconfig1 fonts-noto-core openssh-server >/dev/null
+          mkdir -p "$RUNNER_TEMP/ftproot"
+          go build -o "$RUNNER_TEMP/testftpd" ./tools/testftpd
+          nohup "$RUNNER_TEMP/testftpd" -port 2121 -root "$RUNNER_TEMP/ftproot" > logs/testftpd.log 2>&1 &
+          S="$RUNNER_TEMP/sshtest"; mkdir -p "$S" ~/.ssh
+          ssh-keygen -q -t ed25519 -N '' -f "$S/hostkey"
+          ssh-keygen -q -t ed25519 -N '' -f "$S/userkey"
+          cat "$S/userkey.pub" >> ~/.ssh/authorized_keys; chmod 700 ~/.ssh; chmod 600 ~/.ssh/authorized_keys
+          printf 'Port 2222\nListenAddress 127.0.0.1\nHostKey %s/hostkey\nPidFile %s/sshd.pid\nAuthorizedKeysFile %s/.ssh/authorized_keys\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nUsePAM no\nStrictModes no\nSubsystem sftp internal-sftp\n' "$S" "$S" "$HOME" > "$S/sshd_config"
+          sudo mkdir -p /run/sshd
+          /usr/sbin/sshd -f "$S/sshd_config" -E "$PWD/logs/sshd.log"
+          sleep 2
+          echo "PORTHAWK_TEST_FTP=127.0.0.1:2121:sdtest:sdtest-2026" >> "$GITHUB_ENV"
+          echo "PORTHAWK_TEST_SFTP=127.0.0.1:2222:$USER:$S/userkey" >> "$GITHUB_ENV"
+      - name: Self-test (under Xvfb, with screenshots)
+        run: |
+          mkdir -p screenshots-desktop
+          xvfb-run -a -s "-screen 0 1600x1000x24" timeout 900 dist-desktop/publish-linux-x64/PortHawk --self-test "$PWD/logs/selftest-linux.txt" "$PWD/screenshots-desktop/linux" > logs/selftest-linux-console.txt 2>&1 || code=$?
+          cat logs/selftest-linux.txt || { echo "(no self-test results)"; tail -100 logs/selftest-linux-console.txt; }
+          exit ${code:-0}
+      - name: AppImage starts
+        run: |
+          f=$(ls dist-desktop/*.AppImage | head -1); chmod +x "$f"
+          "$f" --appimage-extract-and-run --version
       - uses: actions/upload-artifact@v4
         with:
-          name: macos
-          path: build/PortHawk-*-macOS-arm64.zip
-
+          name: linux
+          path: |
+            dist-desktop/*.AppImage
+            dist-desktop/*.tar.gz
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: screenshots-macos
-          path: screenshots/
-          if-no-files-found: ignore
+          name: desktop-logs-linux
+          path: |
+            logs/
+            screenshots-desktop/
+
+  macos:
+    runs-on: macos-latest   # Apple Silicon
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+      - name: Build (Apple Silicon + Intel)
+        run: |
+          set -o pipefail
+          mkdir -p logs
+          V=$(grep -oE '<Version>[^<]+' desktop/PortHawk.Desktop/PortHawk.Desktop.csproj | head -1 | sed 's/<Version>//')
+          desktop/packaging/build-mac.sh "$V" osx-arm64 2>&1 | tee logs/build-mac-arm64.log
+          desktop/packaging/build-mac.sh "$V" osx-x64 2>&1 | tee logs/build-mac-x64.log
+      - name: Self-test (with screenshots, against a local FTP/FTPS server)
+        run: |
+          mkdir -p screenshots-desktop "$RUNNER_TEMP/ftproot"
+          go build -o "$RUNNER_TEMP/testftpd" ./tools/testftpd
+          "$RUNNER_TEMP/testftpd" -port 2121 -root "$RUNNER_TEMP/ftproot" > logs/testftpd.log 2>&1 &
+          sleep 1
+          export PORTHAWK_TEST_FTP=127.0.0.1:2121:sdtest:sdtest-2026
+          "dist-desktop/osx-arm64/PortHawk.app/Contents/MacOS/PortHawk" --self-test "$PWD/logs/selftest-macos.txt" "$PWD/screenshots-desktop/macos" > logs/selftest-macos-console.txt 2>&1 || code=$?
+          cat logs/selftest-macos.txt || { echo "(no self-test results)"; tail -100 logs/selftest-macos-console.txt; }
+          exit ${code:-0}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: |
+            dist-desktop/*.zip
+            dist-desktop/*.dmg
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desktop-logs-macos
+          path: |
+            logs/
+            screenshots-desktop/
+
+  # Self-test results and screenshots on the ci-screenshots-desktop branch (feature branches, for review).
+  desktop-logs:
+    needs: [linux, macos]
+    if: always() && startsWith(github.ref, 'refs/heads/feature/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: desktop-logs-*
+          path: ci
+      - run: |
+          cd ci
+          echo "commit=${{ github.sha }} linux=${{ needs.linux.result }} macos=${{ needs.macos.result }} run=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > status.txt
+          git init -q -b ci-screenshots-desktop
+          git config user.name 'github-actions'
+          git config user.email 'github-actions@users.noreply.github.com'
+          git add -A
+          git commit -q -m "Desktop CI from ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-screenshots-desktop
 
   release:
-    # The Windows build gates the release; the macOS zip is added when the
-    # macOS job ran (macOS runners aren't available to every private repo).
-    needs: [windows, macos]
-    if: always() && needs.windows.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # Windows, macOS and Linux all have to pass: one version, one release.
+    needs: [windows, linux, macos]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
           path: dist
-          pattern: '{windows,macos}'
+          pattern: '{windows,macos,linux}'
           merge-multiple: true
 
       - name: Publish GitHub Release
@@ -251,27 +324,40 @@ jobs:
         run: |
           set -e
           files="dist/PortHawk-Setup.exe dist/PortHawk.exe dist/PortHawk-$V-win-x64.zip"
-          mac="dist/PortHawk-$V-macOS-arm64.zip"
-          if [ -f "$mac" ]; then files="$files $mac"; fi
+          for f in dist/PortHawk-$V-macOS-arm64.dmg dist/PortHawk-$V-macOS-x64.dmg dist/PortHawk-$V-macOS-arm64.zip dist/PortHawk-$V-macOS-x64.zip dist/PortHawk-$V-linux-x64.AppImage dist/PortHawk-$V-linux-x64.tar.gz; do
+            [ -f "$f" ] || { echo "::error::missing $f"; exit 1; }
+            files="$files $f"
+          done
           ls -l $files
-          notes="PortHawk $V — FTP, FTPS and SFTP client.
+          cat > notes.md <<EOF
+          PortHawk $V — FTP, FTPS and SFTP client, now for Windows, macOS and Linux.
 
           **Windows 10/11 (x64)**
           - **PortHawk-Setup.exe**: installer (Start menu + desktop shortcuts, uninstaller; no admin rights needed).
           - **PortHawk.exe**: portable app, runs from anywhere.
-          - **PortHawk-$V-win-x64.zip**: the portable app zipped (used by the Bytehawk Studio Launcher)."
-          if [ -f "$mac" ]; then
-            notes="$notes
+          - **PortHawk-$V-win-x64.zip**: the portable app zipped (used by the Bytehawk Studio Launcher).
 
-          **macOS 11+ (Apple Silicon)**
-          - **PortHawk-$V-macOS-arm64.zip**: unzip and drag PortHawk.app to Applications. The app is not notarized: allow it once in System Settings › Privacy & Security › Open Anyway, or run \`xattr -dr com.apple.quarantine /Applications/PortHawk.app\`."
-          fi
-          notes="$notes
+          **macOS 11 or later**
+          - **PortHawk-$V-macOS-arm64.dmg**: Apple Silicon Macs (M1 and later).
+          - **PortHawk-$V-macOS-x64.dmg**: Intel Macs.
+          - Open the .dmg and drag PortHawk into Applications. It isn't notarized by Apple yet, so the first time you open it, go to System Settings › Privacy & Security and click **Open Anyway** (or run \`xattr -dr com.apple.quarantine /Applications/PortHawk.app\`). You only need to do this once.
+          - The .zip files are the same app, for the Bytehawk Studio Launcher.
 
-          Built from ${GITHUB_SHA::7}."
+          **Linux (x64)**
+          - **PortHawk-$V-linux-x64.AppImage**: make it executable (\`chmod +x\`) and run it. Works on most distributions.
+          - **PortHawk-$V-linux-x64.tar.gz**: unpack anywhere and run \`PortHawk\`. Run \`install-menu-entry.sh\` to add it to your applications menu.
+          - Saved passwords go to your keyring through \`secret-tool\` (package libsecret-tools).
+
+          Settings, saved sites, trusted servers and passwords from earlier versions (and ShoreDrop) carry over.
+          What's new on Mac and Linux: [CHANGELOG-desktop.md](https://github.com/${GH_REPO}/blob/main/CHANGELOG-desktop.md)
+
+          Built from ${GITHUB_SHA::7}.
+          EOF
+          sed -i 's/^          //' notes.md
+          title="PortHawk $V — the Hawkline version"
           if gh release view "v$V" >/dev/null 2>&1; then
             gh release upload "v$V" $files --clobber
-            gh release edit "v$V" --prerelease=false --latest --title "PortHawk $V" --notes "$notes"
+            gh release edit "v$V" --prerelease=false --latest --title "$title" --notes-file notes.md
           else
-            gh release create "v$V" $files --target "$GITHUB_SHA" --latest --title "PortHawk $V" --notes "$notes"
+            gh release create "v$V" $files --target "$GITHUB_SHA" --latest --title "$title" --notes-file notes.md
           fi

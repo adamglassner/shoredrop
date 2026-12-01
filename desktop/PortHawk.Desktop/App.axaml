@@ -1,0 +1,9 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="PortHawk.Desktop.App"
+             Name="PortHawk">
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="avares://PortHawk/Styles.axaml" />
+    </Application.Styles>
+</Application>
