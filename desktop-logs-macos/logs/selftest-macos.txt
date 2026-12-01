@@ -1,0 +1,677 @@
+PortHawk 5.0.0 self-test on macOS (Unix 26.7.2), 12:24 PM
+PASS  all icons parse
+PASS  settings: keys read
+PASS  settings: written with the same names
+PASS  sites: read
+PASS  sites: no passwords in the file
+PASS  trust: read
+PASS  credentials: ShoreDrop password migrated
+PASS  size
+PASS  12-hour time
+PASS  permissions
+PASS  remote paths
+PASS  version
+PASS  changelog embedded
+PASS  update compare
+PASS  shortcut labels
+PASS  shortcuts parse
+PASS  local: lists the folder
+PASS  local: path
+PASS  local: into a folder
+PASS  local: up a folder
+PASS  local: new folder
+PASS  hawkline light: panes shown
+PASS  hawkline dark: panes shown
+PASS  classic light: panes shown
+PASS  classic dark: panes shown
+PASS  dialogs
+PASS  ftps: connected
+PASS  ftps: certificate question shown
+PASS  ftps: remote pane lists
+PASS  ftps: new folder opened
+PASS  ftps: uploads queued
+PASS  ftps: uploads finished
+PASS  ftps: uploads succeeded
+PASS  ftps: remote has the files
+PASS  ftps: sizes
+PASS  ftps: downloads finished
+PASS  ftps: download matches
+PASS  ftps: folder downloaded
+PASS  ftps: resumed download matches
+PASS  ftps: renamed
+PASS  ftps: deleted folder and contents
+PASS  ftps: disconnected
+PASS  ftp: connected
+PASS  ftp: plain FTP warning shown
+PASS  ftp: remote pane lists
+PASS  ftp: new folder opened
+PASS  ftp: uploads queued
+PASS  ftp: uploads finished
+PASS  ftp: uploads succeeded
+PASS  ftp: remote has the files
+PASS  ftp: sizes
+PASS  ftp: downloads finished
+PASS  ftp: download matches
+PASS  ftp: folder downloaded
+PASS  ftp: resumed download matches
+PASS  ftp: renamed
+PASS  ftp: deleted folder and contents
+PASS  ftp: disconnected
+SKIP  SFTP (PORTHAWK_TEST_SFTP not set)
+PASS  refused connection reported
+RESULT: PASS
+
+Activity log:
+12:24:07 PM  PortHawk 5.0.0 for macOS. Passwords are kept in memory (until PortHawk closes).
+12:24:19 PM  Connecting to 127.0.0.1:2121 (FTPS (explicit))…
+12:24:19 PM  220 PortHawk test server ready
+12:24:19 PM  AUTH TLS
+12:24:19 PM  234 AUTH TLS ok
+12:24:19 PM  Accepted certificate 700db9be96ed433f… for 127.0.0.1:2121.
+12:24:19 PM  USER ***
+12:24:19 PM  331 Password required
+12:24:19 PM  PASS ********
+12:24:19 PM  230 Logged in
+12:24:19 PM  PBSZ 0
+12:24:19 PM  200 PBSZ=0
+12:24:19 PM  PROT P
+12:24:19 PM  200 Protection set
+12:24:19 PM  FEAT
+12:24:19 PM  211-Features:
+12:24:19 PM  UTF8
+12:24:19 PM  SIZE
+12:24:19 PM  MDTM
+12:24:19 PM  REST STREAM
+12:24:19 PM  MLSD
+12:24:19 PM  EPSV
+12:24:19 PM  PBSZ
+12:24:19 PM  PROT
+12:24:19 PM  AUTH TLS
+12:24:19 PM  211 End
+12:24:19 PM  OPTS UTF8 ON
+12:24:19 PM  200 OK
+12:24:19 PM  SYST
+12:24:19 PM  215 UNIX Type: L8
+12:24:19 PM  PWD
+12:24:19 PM  257 "/" is the current directory
+12:24:19 PM  Connected to 127.0.0.1, encrypted with TLS 1.2.
+12:24:19 PM  TYPE I
+12:24:19 PM  200 OK
+12:24:19 PM  EPSV
+12:24:19 PM  229 Entering Extended Passive Mode (|||49235|)
+12:24:19 PM  MLSD /
+12:24:19 PM  150 Opening data connection
+12:24:20 PM  226 Transfer complete
+12:24:20 PM  MKD /ph-selftest-ftps-2410
+12:24:20 PM  257 "/ph-selftest-ftps-2410" created
+12:24:20 PM  EPSV
+12:24:20 PM  229 Entering Extended Passive Mode (|||49237|)
+12:24:20 PM  MLSD /ph-selftest-ftps-2410
+12:24:20 PM  150 Opening data connection
+12:24:20 PM  226 Transfer complete
+12:24:20 PM  CWD /ph-selftest-ftps-2410/Photos
+12:24:20 PM  550 No such directory
+12:24:20 PM  SIZE /ph-selftest-ftps-2410/Photos
+12:24:20 PM  550 No such file
+12:24:20 PM  SIZE /ph-selftest-ftps-2410/Photos
+12:24:20 PM  550 No such file
+12:24:20 PM  MKD /ph-selftest-ftps-2410/Photos
+12:24:20 PM  257 "/ph-selftest-ftps-2410/Photos" created
+12:24:20 PM  Queued 3 file(s), 3 MB.
+12:24:20 PM  Connecting to 127.0.0.1:2121 (FTPS (explicit))…
+12:24:20 PM  Connecting to 127.0.0.1:2121 (FTPS (explicit))…
+12:24:20 PM  Connecting to 127.0.0.1:2121 (FTPS (explicit))…
+12:24:20 PM  220 PortHawk test server ready
+12:24:20 PM  220 PortHawk test server ready
+12:24:20 PM  AUTH TLS
+12:24:20 PM  AUTH TLS
+12:24:20 PM  220 PortHawk test server ready
+12:24:20 PM  AUTH TLS
+12:24:20 PM  234 AUTH TLS ok
+12:24:20 PM  234 AUTH TLS ok
+12:24:20 PM  234 AUTH TLS ok
+12:24:20 PM  USER ***
+12:24:20 PM  USER ***
+12:24:20 PM  USER ***
+12:24:20 PM  331 Password required
+12:24:20 PM  PASS ********
+12:24:20 PM  331 Password required
+12:24:20 PM  PASS ********
+12:24:20 PM  331 Password required
+12:24:20 PM  PASS ********
+12:24:20 PM  230 Logged in
+12:24:20 PM  PBSZ 0
+12:24:20 PM  230 Logged in
+12:24:20 PM  PBSZ 0
+12:24:20 PM  230 Logged in
+12:24:20 PM  PBSZ 0
+12:24:20 PM  200 PBSZ=0
+12:24:20 PM  PROT P
+12:24:20 PM  200 PBSZ=0
+12:24:20 PM  PROT P
+12:24:20 PM  200 PBSZ=0
+12:24:20 PM  PROT P
+12:24:20 PM  200 Protection set
+12:24:20 PM  FEAT
+12:24:20 PM  200 Protection set
+12:24:20 PM  FEAT
+12:24:20 PM  200 Protection set
+12:24:20 PM  FEAT
+12:24:20 PM  211-Features:
+12:24:20 PM  UTF8
+12:24:20 PM  SIZE
+12:24:20 PM  MDTM
+12:24:20 PM  REST STREAM
+12:24:20 PM  MLSD
+12:24:20 PM  EPSV
+12:24:20 PM  PBSZ
+12:24:20 PM  PROT
+12:24:20 PM  AUTH TLS
+12:24:20 PM  211 End
+12:24:20 PM  OPTS UTF8 ON
+12:24:20 PM  211-Features:
+12:24:20 PM  UTF8
+12:24:20 PM  SIZE
+12:24:20 PM  MDTM
+12:24:20 PM  REST STREAM
+12:24:20 PM  MLSD
+12:24:20 PM  EPSV
+12:24:20 PM  PBSZ
+12:24:20 PM  PROT
+12:24:20 PM  AUTH TLS
+12:24:20 PM  211 End
+12:24:20 PM  OPTS UTF8 ON
+12:24:20 PM  211-Features:
+12:24:20 PM  UTF8
+12:24:20 PM  SIZE
+12:24:20 PM  MDTM
+12:24:20 PM  REST STREAM
+12:24:20 PM  MLSD
+12:24:20 PM  EPSV
+12:24:20 PM  PBSZ
+12:24:20 PM  PROT
+12:24:20 PM  AUTH TLS
+12:24:20 PM  211 End
+12:24:20 PM  OPTS UTF8 ON
+12:24:20 PM  200 OK
+12:24:20 PM  SYST
+12:24:20 PM  200 OK
+12:24:20 PM  SYST
+12:24:20 PM  200 OK
+12:24:20 PM  SYST
+12:24:20 PM  215 UNIX Type: L8
+12:24:20 PM  PWD
+12:24:20 PM  215 UNIX Type: L8
+12:24:20 PM  PWD
+12:24:20 PM  215 UNIX Type: L8
+12:24:20 PM  PWD
+12:24:20 PM  257 "/" is the current directory
+12:24:20 PM  Connected to 127.0.0.1, encrypted with TLS 1.2.
+12:24:20 PM  257 "/" is the current directory
+12:24:20 PM  Connected to 127.0.0.1, encrypted with TLS 1.2.
+12:24:20 PM  257 "/" is the current directory
+12:24:20 PM  Connected to 127.0.0.1, encrypted with TLS 1.2.
+12:24:20 PM  CWD /ph-selftest-ftps-2410/Photos/cat.txt
+12:24:20 PM  CWD /ph-selftest-ftps-2410/notes.txt
+12:24:20 PM  CWD /ph-selftest-ftps-2410/big.bin
+12:24:20 PM  550 No such directory
+12:24:20 PM  550 No such directory
+12:24:20 PM  SIZE /ph-selftest-ftps-2410/big.bin
+12:24:20 PM  550 No such directory
+12:24:20 PM  SIZE /ph-selftest-ftps-2410/Photos/cat.txt
+12:24:20 PM  SIZE /ph-selftest-ftps-2410/notes.txt
+12:24:20 PM  550 No such file
+12:24:20 PM  550 No such file
+12:24:20 PM  SIZE /ph-selftest-ftps-2410/notes.txt
+12:24:20 PM  SIZE /ph-selftest-ftps-2410/big.bin
+12:24:20 PM  550 No such file
+12:24:20 PM  SIZE /ph-selftest-ftps-2410/Photos/cat.txt
+12:24:20 PM  550 No such file
+12:24:20 PM  550 No such file
+12:24:20 PM  Uploading /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/porthawk-selftest-files-2410/big.bin to /ph-selftest-ftps-2410/big.bin…
+12:24:20 PM  Uploading /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/porthawk-selftest-files-2410/notes.txt to /ph-selftest-ftps-2410/notes.txt…
+12:24:20 PM  550 No such file
+12:24:20 PM  Uploading /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/porthawk-selftest-files-2410/Photos/cat.txt to /ph-selftest-ftps-2410/Photos/cat.txt…
+12:24:20 PM  SIZE /ph-selftest-ftps-2410/Photos/cat.txt
+12:24:20 PM  SIZE /ph-selftest-ftps-2410/big.bin
+12:24:20 PM  SIZE /ph-selftest-ftps-2410/notes.txt
+12:24:20 PM  550 No such file
+12:24:20 PM  550 No such file
+12:24:20 PM  550 No such file
+12:24:20 PM  TYPE I
+12:24:20 PM  TYPE I
+12:24:20 PM  TYPE I
+12:24:20 PM  200 OK
+12:24:20 PM  EPSV
+12:24:20 PM  200 OK
+12:24:20 PM  EPSV
+12:24:20 PM  200 OK
+12:24:20 PM  EPSV
+12:24:20 PM  229 Entering Extended Passive Mode (|||49242|)
+12:24:20 PM  229 Entering Extended Passive Mode (|||49243|)
+12:24:20 PM  229 Entering Extended Passive Mode (|||49244|)
+12:24:20 PM  STOR /ph-selftest-ftps-2410/notes.txt
+12:24:20 PM  STOR /ph-selftest-ftps-2410/big.bin
+12:24:20 PM  STOR /ph-selftest-ftps-2410/Photos/cat.txt
+12:24:20 PM  150 Ok to send data
+12:24:20 PM  150 Ok to send data
+12:24:20 PM  150 Ok to send data
+12:24:20 PM  226 Transfer complete
+12:24:20 PM  Uploaded cat.txt (4 B in 53 ms, 75 B/s).
+12:24:20 PM  226 Transfer complete
+12:24:20 PM  Uploaded notes.txt (5 B in 74 ms, 67 B/s).
+12:24:20 PM  226 Transfer complete
+12:24:20 PM  Uploaded big.bin (3 MB in 324 ms, 9.26 MB/s).
+12:24:21 PM  EPSV
+12:24:21 PM  229 Entering Extended Passive Mode (|||49248|)
+12:24:21 PM  MLSD /ph-selftest-ftps-2410
+12:24:21 PM  150 Opening data connection
+12:24:21 PM  226 Transfer complete
+12:24:21 PM  EPSV
+12:24:21 PM  229 Entering Extended Passive Mode (|||49250|)
+12:24:21 PM  MLSD /ph-selftest-ftps-2410
+12:24:21 PM  150 Opening data connection
+12:24:21 PM  226 Transfer complete
+12:24:21 PM  EPSV
+12:24:21 PM  229 Entering Extended Passive Mode (|||49252|)
+12:24:21 PM  MLSD /ph-selftest-ftps-2410/Photos
+12:24:21 PM  150 Opening data connection
+12:24:21 PM  226 Transfer complete
+12:24:21 PM  Queued 2 file(s), 3 MB.
+12:24:21 PM  CWD /ph-selftest-ftps-2410/big.bin
+12:24:21 PM  CWD /ph-selftest-ftps-2410/Photos/cat.txt
+12:24:21 PM  550 No such directory
+12:24:21 PM  550 No such directory
+12:24:21 PM  SIZE /ph-selftest-ftps-2410/big.bin
+12:24:21 PM  SIZE /ph-selftest-ftps-2410/Photos/cat.txt
+12:24:21 PM  213 4
+12:24:21 PM  213 3145728
+12:24:21 PM  Downloading /ph-selftest-ftps-2410/Photos/cat.txt…
+12:24:21 PM  Downloading /ph-selftest-ftps-2410/big.bin…
+12:24:21 PM  SIZE /ph-selftest-ftps-2410/Photos/cat.txt
+12:24:21 PM  SIZE /ph-selftest-ftps-2410/big.bin
+12:24:21 PM  213 4
+12:24:21 PM  213 3145728
+12:24:21 PM  EPSV
+12:24:21 PM  EPSV
+12:24:21 PM  229 Entering Extended Passive Mode (|||49255|)
+12:24:21 PM  229 Entering Extended Passive Mode (|||49254|)
+12:24:21 PM  RETR /ph-selftest-ftps-2410/big.bin
+12:24:21 PM  RETR /ph-selftest-ftps-2410/Photos/cat.txt
+12:24:21 PM  150 Opening data connection
+12:24:21 PM  150 Opening data connection
+12:24:21 PM  226 Transfer complete
+12:24:21 PM  Downloaded cat.txt (4 B in 24 ms, 170 B/s).
+12:24:21 PM  226 Transfer complete
+12:24:21 PM  Downloaded big.bin (3 MB in 26 ms, 114 MB/s).
+12:24:21 PM  Queued 1 file(s), 3 MB.
+12:24:21 PM  CWD /ph-selftest-ftps-2410/big.bin
+12:24:21 PM  550 No such directory
+12:24:21 PM  SIZE /ph-selftest-ftps-2410/big.bin
+12:24:21 PM  213 3145728
+12:24:21 PM  Downloading /ph-selftest-ftps-2410/big.bin (resuming at 1 MB)…
+12:24:21 PM  SIZE /ph-selftest-ftps-2410/big.bin
+12:24:21 PM  213 3145728
+12:24:21 PM  EPSV
+12:24:21 PM  229 Entering Extended Passive Mode (|||49258|)
+12:24:21 PM  REST 1048576
+12:24:21 PM  350 Restarting at 1048576
+12:24:21 PM  RETR /ph-selftest-ftps-2410/big.bin
+12:24:21 PM  150 Opening data connection
+12:24:22 PM  226 Transfer complete
+12:24:22 PM  Downloaded big.bin (3 MB in 19 ms, 107 MB/s).
+12:24:22 PM  RNFR /ph-selftest-ftps-2410/notes.txt
+12:24:22 PM  350 Ready for RNTO
+12:24:22 PM  RNTO /ph-selftest-ftps-2410/renamed.bin
+12:24:22 PM  250 Renamed
+12:24:22 PM  Renamed /ph-selftest-ftps-2410/notes.txt to renamed.bin.
+12:24:22 PM  EPSV
+12:24:22 PM  229 Entering Extended Passive Mode (|||49260|)
+12:24:22 PM  MLSD /ph-selftest-ftps-2410
+12:24:22 PM  150 Opening data connection
+12:24:22 PM  226 Transfer complete
+12:24:22 PM  EPSV
+12:24:22 PM  229 Entering Extended Passive Mode (|||49262|)
+12:24:22 PM  MLSD /
+12:24:22 PM  150 Opening data connection
+12:24:22 PM  226 Transfer complete
+12:24:22 PM  EPSV
+12:24:22 PM  229 Entering Extended Passive Mode (|||49264|)
+12:24:22 PM  MLSD /ph-selftest-ftps-2410
+12:24:22 PM  150 Opening data connection
+12:24:22 PM  226 Transfer complete
+12:24:22 PM  EPSV
+12:24:22 PM  229 Entering Extended Passive Mode (|||49266|)
+12:24:22 PM  MLSD /ph-selftest-ftps-2410/Photos
+12:24:22 PM  150 Opening data connection
+12:24:22 PM  226 Transfer complete
+12:24:22 PM  DELE /ph-selftest-ftps-2410/Photos/cat.txt
+12:24:22 PM  250 Deleted
+12:24:22 PM  EPSV
+12:24:22 PM  229 Entering Extended Passive Mode (|||49268|)
+12:24:22 PM  MLSD /ph-selftest-ftps-2410/Photos
+12:24:22 PM  150 Opening data connection
+12:24:22 PM  226 Transfer complete
+12:24:22 PM  RMD /ph-selftest-ftps-2410/Photos
+12:24:22 PM  250 Removed
+12:24:22 PM  DELE /ph-selftest-ftps-2410/big.bin
+12:24:22 PM  250 Deleted
+12:24:22 PM  DELE /ph-selftest-ftps-2410/renamed.bin
+12:24:22 PM  250 Deleted
+12:24:22 PM  EPSV
+12:24:22 PM  229 Entering Extended Passive Mode (|||49270|)
+12:24:22 PM  MLSD /ph-selftest-ftps-2410
+12:24:22 PM  150 Opening data connection
+12:24:22 PM  226 Transfer complete
+12:24:22 PM  RMD /ph-selftest-ftps-2410
+12:24:22 PM  250 Removed
+12:24:22 PM  Deleted /ph-selftest-ftps-2410.
+12:24:22 PM  EPSV
+12:24:22 PM  229 Entering Extended Passive Mode (|||49272|)
+12:24:22 PM  MLSD /
+12:24:22 PM  150 Opening data connection
+12:24:22 PM  226 Transfer complete
+12:24:22 PM  QUIT
+12:24:22 PM  QUIT
+12:24:22 PM  QUIT
+12:24:22 PM  QUIT
+12:24:22 PM  221 Bye
+12:24:22 PM  221 Bye
+12:24:22 PM  221 Bye
+12:24:22 PM  221 Bye
+12:24:22 PM  Disconnected from 127.0.0.1.
+12:24:22 PM  Connecting to 127.0.0.1:2121 (FTP)…
+12:24:22 PM  220 PortHawk test server ready
+12:24:22 PM  USER ***
+12:24:22 PM  331 Password required
+12:24:22 PM  PASS ********
+12:24:22 PM  230 Logged in
+12:24:22 PM  FEAT
+12:24:22 PM  211-Features:
+12:24:22 PM  UTF8
+12:24:22 PM  SIZE
+12:24:22 PM  MDTM
+12:24:22 PM  REST STREAM
+12:24:22 PM  MLSD
+12:24:22 PM  EPSV
+12:24:22 PM  PBSZ
+12:24:22 PM  PROT
+12:24:22 PM  AUTH TLS
+12:24:22 PM  211 End
+12:24:22 PM  OPTS UTF8 ON
+12:24:22 PM  200 OK
+12:24:22 PM  SYST
+12:24:22 PM  215 UNIX Type: L8
+12:24:22 PM  PWD
+12:24:22 PM  257 "/" is the current directory
+12:24:22 PM  Connected to 127.0.0.1. Plain FTP is not encrypted: passwords and files travel as readable text.
+12:24:22 PM  TYPE I
+12:24:22 PM  200 OK
+12:24:22 PM  EPSV
+12:24:22 PM  229 Entering Extended Passive Mode (|||49275|)
+12:24:22 PM  MLSD /
+12:24:22 PM  150 Opening data connection
+12:24:22 PM  226 Transfer complete
+12:24:22 PM  MKD /ph-selftest-ftp-2410
+12:24:22 PM  257 "/ph-selftest-ftp-2410" created
+12:24:22 PM  EPSV
+12:24:22 PM  229 Entering Extended Passive Mode (|||49277|)
+12:24:22 PM  MLSD /ph-selftest-ftp-2410
+12:24:22 PM  150 Opening data connection
+12:24:22 PM  226 Transfer complete
+12:24:22 PM  CWD /ph-selftest-ftp-2410/Photos
+12:24:22 PM  550 No such directory
+12:24:22 PM  SIZE /ph-selftest-ftp-2410/Photos
+12:24:22 PM  550 No such file
+12:24:22 PM  SIZE /ph-selftest-ftp-2410/Photos
+12:24:22 PM  550 No such file
+12:24:22 PM  MKD /ph-selftest-ftp-2410/Photos
+12:24:22 PM  257 "/ph-selftest-ftp-2410/Photos" created
+12:24:22 PM  Queued 3 file(s), 3 MB.
+12:24:22 PM  Connecting to 127.0.0.1:2121 (FTP)…
+12:24:22 PM  Connecting to 127.0.0.1:2121 (FTP)…
+12:24:22 PM  Connecting to 127.0.0.1:2121 (FTP)…
+12:24:22 PM  220 PortHawk test server ready
+12:24:22 PM  220 PortHawk test server ready
+12:24:22 PM  220 PortHawk test server ready
+12:24:22 PM  USER ***
+12:24:22 PM  USER ***
+12:24:22 PM  USER ***
+12:24:22 PM  331 Password required
+12:24:22 PM  331 Password required
+12:24:22 PM  PASS ********
+12:24:22 PM  PASS ********
+12:24:22 PM  331 Password required
+12:24:22 PM  PASS ********
+12:24:22 PM  230 Logged in
+12:24:22 PM  FEAT
+12:24:22 PM  230 Logged in
+12:24:22 PM  FEAT
+12:24:22 PM  230 Logged in
+12:24:22 PM  FEAT
+12:24:22 PM  211-Features:
+12:24:22 PM  UTF8
+12:24:22 PM  SIZE
+12:24:22 PM  MDTM
+12:24:22 PM  REST STREAM
+12:24:22 PM  MLSD
+12:24:22 PM  EPSV
+12:24:22 PM  PBSZ
+12:24:22 PM  PROT
+12:24:22 PM  AUTH TLS
+12:24:22 PM  211 End
+12:24:22 PM  211-Features:
+12:24:22 PM  UTF8
+12:24:22 PM  SIZE
+12:24:22 PM  MDTM
+12:24:22 PM  REST STREAM
+12:24:22 PM  MLSD
+12:24:22 PM  EPSV
+12:24:22 PM  PBSZ
+12:24:22 PM  PROT
+12:24:22 PM  AUTH TLS
+12:24:22 PM  211 End
+12:24:22 PM  OPTS UTF8 ON
+12:24:22 PM  OPTS UTF8 ON
+12:24:22 PM  200 OK
+12:24:22 PM  SYST
+12:24:22 PM  211-Features:
+12:24:22 PM  UTF8
+12:24:22 PM  SIZE
+12:24:22 PM  MDTM
+12:24:22 PM  REST STREAM
+12:24:22 PM  MLSD
+12:24:22 PM  EPSV
+12:24:22 PM  PBSZ
+12:24:22 PM  PROT
+12:24:22 PM  AUTH TLS
+12:24:22 PM  211 End
+12:24:22 PM  OPTS UTF8 ON
+12:24:22 PM  200 OK
+12:24:22 PM  SYST
+12:24:22 PM  200 OK
+12:24:22 PM  SYST
+12:24:22 PM  215 UNIX Type: L8
+12:24:22 PM  215 UNIX Type: L8
+12:24:22 PM  PWD
+12:24:22 PM  PWD
+12:24:22 PM  215 UNIX Type: L8
+12:24:22 PM  257 "/" is the current directory
+12:24:22 PM  PWD
+12:24:22 PM  Connected to 127.0.0.1. Plain FTP is not encrypted: passwords and files travel as readable text.
+12:24:22 PM  257 "/" is the current directory
+12:24:22 PM  Connected to 127.0.0.1. Plain FTP is not encrypted: passwords and files travel as readable text.
+12:24:22 PM  CWD /ph-selftest-ftp-2410/notes.txt
+12:24:22 PM  CWD /ph-selftest-ftp-2410/big.bin
+12:24:22 PM  257 "/" is the current directory
+12:24:22 PM  Connected to 127.0.0.1. Plain FTP is not encrypted: passwords and files travel as readable text.
+12:24:22 PM  CWD /ph-selftest-ftp-2410/Photos/cat.txt
+12:24:22 PM  550 No such directory
+12:24:22 PM  550 No such directory
+12:24:22 PM  SIZE /ph-selftest-ftp-2410/big.bin
+12:24:22 PM  SIZE /ph-selftest-ftp-2410/notes.txt
+12:24:22 PM  550 No such directory
+12:24:22 PM  SIZE /ph-selftest-ftp-2410/Photos/cat.txt
+12:24:22 PM  550 No such file
+12:24:22 PM  SIZE /ph-selftest-ftp-2410/notes.txt
+12:24:22 PM  550 No such file
+12:24:22 PM  SIZE /ph-selftest-ftp-2410/big.bin
+12:24:22 PM  550 No such file
+12:24:22 PM  SIZE /ph-selftest-ftp-2410/Photos/cat.txt
+12:24:22 PM  550 No such file
+12:24:22 PM  Uploading /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/porthawk-selftest-files-2410/notes.txt to /ph-selftest-ftp-2410/notes.txt…
+12:24:22 PM  550 No such file
+12:24:22 PM  Uploading /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/porthawk-selftest-files-2410/big.bin to /ph-selftest-ftp-2410/big.bin…
+12:24:22 PM  550 No such file
+12:24:22 PM  SIZE /ph-selftest-ftp-2410/notes.txt
+12:24:22 PM  Uploading /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/porthawk-selftest-files-2410/Photos/cat.txt to /ph-selftest-ftp-2410/Photos/cat.txt…
+12:24:22 PM  SIZE /ph-selftest-ftp-2410/big.bin
+12:24:22 PM  SIZE /ph-selftest-ftp-2410/Photos/cat.txt
+12:24:22 PM  550 No such file
+12:24:22 PM  550 No such file
+12:24:22 PM  TYPE I
+12:24:22 PM  TYPE I
+12:24:22 PM  550 No such file
+12:24:22 PM  TYPE I
+12:24:22 PM  200 OK
+12:24:22 PM  200 OK
+12:24:22 PM  EPSV
+12:24:22 PM  EPSV
+12:24:22 PM  200 OK
+12:24:22 PM  EPSV
+12:24:22 PM  229 Entering Extended Passive Mode (|||49282|)
+12:24:22 PM  229 Entering Extended Passive Mode (|||49283|)
+12:24:22 PM  229 Entering Extended Passive Mode (|||49284|)
+12:24:22 PM  STOR /ph-selftest-ftp-2410/notes.txt
+12:24:22 PM  STOR /ph-selftest-ftp-2410/Photos/cat.txt
+12:24:22 PM  STOR /ph-selftest-ftp-2410/big.bin
+12:24:22 PM  150 Ok to send data
+12:24:22 PM  150 Ok to send data
+12:24:22 PM  150 Ok to send data
+12:24:22 PM  226 Transfer complete
+12:24:22 PM  226 Transfer complete
+12:24:22 PM  Uploaded notes.txt (5 B in 2 ms, 2.54 KB/s).
+12:24:22 PM  Uploaded cat.txt (4 B in 2 ms, 2.17 KB/s).
+12:24:22 PM  226 Transfer complete
+12:24:22 PM  Uploaded big.bin (3 MB in 3 ms, 933 MB/s).
+12:24:22 PM  EPSV
+12:24:22 PM  229 Entering Extended Passive Mode (|||49288|)
+12:24:22 PM  MLSD /ph-selftest-ftp-2410
+12:24:22 PM  150 Opening data connection
+12:24:22 PM  226 Transfer complete
+12:24:23 PM  EPSV
+12:24:23 PM  229 Entering Extended Passive Mode (|||49290|)
+12:24:23 PM  MLSD /ph-selftest-ftp-2410/Photos
+12:24:23 PM  150 Opening data connection
+12:24:23 PM  226 Transfer complete
+12:24:23 PM  Queued 2 file(s), 3 MB.
+12:24:23 PM  CWD /ph-selftest-ftp-2410/Photos/cat.txt
+12:24:23 PM  CWD /ph-selftest-ftp-2410/big.bin
+12:24:23 PM  550 No such directory
+12:24:23 PM  SIZE /ph-selftest-ftp-2410/big.bin
+12:24:23 PM  550 No such directory
+12:24:23 PM  SIZE /ph-selftest-ftp-2410/Photos/cat.txt
+12:24:23 PM  213 4
+12:24:23 PM  Downloading /ph-selftest-ftp-2410/Photos/cat.txt…
+12:24:23 PM  SIZE /ph-selftest-ftp-2410/Photos/cat.txt
+12:24:23 PM  213 3145728
+12:24:23 PM  Downloading /ph-selftest-ftp-2410/big.bin…
+12:24:23 PM  SIZE /ph-selftest-ftp-2410/big.bin
+12:24:23 PM  213 3145728
+12:24:23 PM  EPSV
+12:24:23 PM  213 4
+12:24:23 PM  EPSV
+12:24:23 PM  229 Entering Extended Passive Mode (|||49292|)
+12:24:23 PM  229 Entering Extended Passive Mode (|||49293|)
+12:24:23 PM  RETR /ph-selftest-ftp-2410/Photos/cat.txt
+12:24:23 PM  RETR /ph-selftest-ftp-2410/big.bin
+12:24:23 PM  150 Opening data connection
+12:24:23 PM  150 Opening data connection
+12:24:23 PM  226 Transfer complete
+12:24:23 PM  Downloaded cat.txt (4 B in 15 ms, 275 B/s).
+12:24:23 PM  226 Transfer complete
+12:24:23 PM  Downloaded big.bin (3 MB in 17 ms, 173 MB/s).
+12:24:23 PM  Queued 1 file(s), 3 MB.
+12:24:23 PM  EPSV
+12:24:23 PM  CWD /ph-selftest-ftp-2410/big.bin
+12:24:23 PM  550 No such directory
+12:24:23 PM  229 Entering Extended Passive Mode (|||49296|)
+12:24:23 PM  SIZE /ph-selftest-ftp-2410/big.bin
+12:24:23 PM  213 3145728
+12:24:23 PM  MLSD /ph-selftest-ftp-2410
+12:24:23 PM  Downloading /ph-selftest-ftp-2410/big.bin (resuming at 1 MB)…
+12:24:23 PM  SIZE /ph-selftest-ftp-2410/big.bin
+12:24:23 PM  213 3145728
+12:24:23 PM  150 Opening data connection
+12:24:23 PM  EPSV
+12:24:23 PM  226 Transfer complete
+12:24:23 PM  229 Entering Extended Passive Mode (|||49298|)
+12:24:23 PM  REST 1048576
+12:24:23 PM  350 Restarting at 1048576
+12:24:23 PM  RETR /ph-selftest-ftp-2410/big.bin
+12:24:23 PM  150 Opening data connection
+12:24:23 PM  226 Transfer complete
+12:24:23 PM  Downloaded big.bin (3 MB in 3 ms, 692 MB/s).
+12:24:23 PM  RNFR /ph-selftest-ftp-2410/notes.txt
+12:24:23 PM  350 Ready for RNTO
+12:24:23 PM  RNTO /ph-selftest-ftp-2410/renamed.bin
+12:24:23 PM  250 Renamed
+12:24:23 PM  Renamed /ph-selftest-ftp-2410/notes.txt to renamed.bin.
+12:24:23 PM  EPSV
+12:24:23 PM  229 Entering Extended Passive Mode (|||49300|)
+12:24:23 PM  MLSD /ph-selftest-ftp-2410
+12:24:23 PM  150 Opening data connection
+12:24:23 PM  226 Transfer complete
+12:24:23 PM  EPSV
+12:24:23 PM  229 Entering Extended Passive Mode (|||49302|)
+12:24:23 PM  MLSD /
+12:24:23 PM  150 Opening data connection
+12:24:23 PM  226 Transfer complete
+12:24:23 PM  EPSV
+12:24:23 PM  229 Entering Extended Passive Mode (|||49304|)
+12:24:23 PM  MLSD /ph-selftest-ftp-2410
+12:24:23 PM  150 Opening data connection
+12:24:23 PM  226 Transfer complete
+12:24:23 PM  EPSV
+12:24:23 PM  229 Entering Extended Passive Mode (|||49306|)
+12:24:23 PM  MLSD /ph-selftest-ftp-2410/Photos
+12:24:23 PM  150 Opening data connection
+12:24:23 PM  226 Transfer complete
+12:24:23 PM  DELE /ph-selftest-ftp-2410/Photos/cat.txt
+12:24:23 PM  250 Deleted
+12:24:23 PM  EPSV
+12:24:23 PM  229 Entering Extended Passive Mode (|||49308|)
+12:24:23 PM  MLSD /ph-selftest-ftp-2410/Photos
+12:24:23 PM  150 Opening data connection
+12:24:23 PM  226 Transfer complete
+12:24:23 PM  RMD /ph-selftest-ftp-2410/Photos
+12:24:23 PM  250 Removed
+12:24:23 PM  DELE /ph-selftest-ftp-2410/big.bin
+12:24:23 PM  250 Deleted
+12:24:23 PM  DELE /ph-selftest-ftp-2410/renamed.bin
+12:24:23 PM  250 Deleted
+12:24:23 PM  EPSV
+12:24:23 PM  229 Entering Extended Passive Mode (|||49310|)
+12:24:23 PM  MLSD /ph-selftest-ftp-2410
+12:24:23 PM  150 Opening data connection
+12:24:23 PM  226 Transfer complete
+12:24:23 PM  RMD /ph-selftest-ftp-2410
+12:24:23 PM  250 Removed
+12:24:23 PM  Deleted /ph-selftest-ftp-2410.
+12:24:23 PM  EPSV
+12:24:23 PM  229 Entering Extended Passive Mode (|||49312|)
+12:24:23 PM  MLSD /
+12:24:23 PM  150 Opening data connection
+12:24:23 PM  226 Transfer complete
+12:24:23 PM  QUIT
+12:24:23 PM  QUIT
+12:24:23 PM  QUIT
+12:24:23 PM  QUIT
+12:24:23 PM  221 Bye
+12:24:23 PM  221 Bye
+12:24:23 PM  Disconnected from 127.0.0.1.
+12:24:23 PM  Connecting to 127.0.0.1:1 (SFTP)…
+12:24:23 PM  221 Bye
+12:24:23 PM  221 Bye
+12:24:23 PM  Couldn't connect to 127.0.0.1: The server refused the connection. Check the port, and that the server is running.
+12:24:23 PM  Self-test finished.

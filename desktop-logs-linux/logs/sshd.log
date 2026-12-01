@@ -1,0 +1,13 @@
+Server listening on 127.0.0.1 port 2222.
+Accepted publickey for runner from 127.0.0.1 port 54728 ssh2: ED25519 SHA256:dCpWA8/ESa4lnVrPVw0Z43t7F2AU5sNmccVlzFm2frw
+Accepted publickey for runner from 127.0.0.1 port 54742 ssh2: ED25519 SHA256:dCpWA8/ESa4lnVrPVw0Z43t7F2AU5sNmccVlzFm2frw
+Accepted publickey for runner from 127.0.0.1 port 54744 ssh2: ED25519 SHA256:dCpWA8/ESa4lnVrPVw0Z43t7F2AU5sNmccVlzFm2frw
+Accepted publickey for runner from 127.0.0.1 port 54740 ssh2: ED25519 SHA256:dCpWA8/ESa4lnVrPVw0Z43t7F2AU5sNmccVlzFm2frw
+Received disconnect from 127.0.0.1 port 54744:11: Connection terminated by the client.
+Disconnected from user runner 127.0.0.1 port 54744
+Received disconnect from 127.0.0.1 port 54740:11: Connection terminated by the client.
+Disconnected from user runner 127.0.0.1 port 54740
+Received disconnect from 127.0.0.1 port 54742:11: Connection terminated by the client.
+Disconnected from user runner 127.0.0.1 port 54742
+Received disconnect from 127.0.0.1 port 54728:11: Connection terminated by the client.
+Disconnected from user runner 127.0.0.1 port 54728

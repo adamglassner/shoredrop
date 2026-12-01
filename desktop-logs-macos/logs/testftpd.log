@@ -1,0 +1,481 @@
+PortHawk test FTP/FTPS server
+Listening on 127.0.0.1:2121   user "sdtest"   password "sdtest-2026"
+Serving /Users/runner/work/_temp/ftproot
+Close this window to stop.
+
+connection from 127.0.0.1:49234
+  > 220 PortHawk test server ready
+  < AUTH TLS
+  > 234 AUTH TLS ok
+  < USER sdtest
+  > 331 Password required
+  < PASS ****
+  > 230 Logged in
+  < PBSZ 0
+  > 200 PBSZ=0
+  < PROT P
+  > 200 Protection set
+  < FEAT
+  < OPTS UTF8 ON
+  > 200 OK
+  < SYST
+  > 215 UNIX Type: L8
+  < PWD
+  > 257 "/" is the current directory
+  < TYPE I
+  > 200 OK
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49235|)
+  < MLSD /
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < MKD /ph-selftest-ftps-2410
+  > 257 "/ph-selftest-ftps-2410" created
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49237|)
+  < MLSD /ph-selftest-ftps-2410
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < CWD /ph-selftest-ftps-2410/Photos
+  > 550 No such directory
+  < SIZE /ph-selftest-ftps-2410/Photos
+  > 550 No such file
+  < SIZE /ph-selftest-ftps-2410/Photos
+  > 550 No such file
+  < MKD /ph-selftest-ftps-2410/Photos
+  > 257 "/ph-selftest-ftps-2410/Photos" created
+connection from 127.0.0.1:49241
+  > 220 PortHawk test server ready
+connection from 127.0.0.1:49239
+  > 220 PortHawk test server ready
+connection from 127.0.0.1:49240
+  > 220 PortHawk test server ready
+  < AUTH TLS
+  > 234 AUTH TLS ok
+  < AUTH TLS
+  > 234 AUTH TLS ok
+  < AUTH TLS
+  > 234 AUTH TLS ok
+  < USER sdtest
+  > 331 Password required
+  < USER sdtest
+  > 331 Password required
+  < USER sdtest
+  > 331 Password required
+  < PASS ****
+  > 230 Logged in
+  < PASS ****
+  > 230 Logged in
+  < PASS ****
+  > 230 Logged in
+  < PBSZ 0
+  > 200 PBSZ=0
+  < PBSZ 0
+  > 200 PBSZ=0
+  < PBSZ 0
+  > 200 PBSZ=0
+  < PROT P
+  > 200 Protection set
+  < PROT P
+  > 200 Protection set
+  < PROT P
+  > 200 Protection set
+  < FEAT
+  < FEAT
+  < FEAT
+  < OPTS UTF8 ON
+  > 200 OK
+  < OPTS UTF8 ON
+  > 200 OK
+  < OPTS UTF8 ON
+  > 200 OK
+  < SYST
+  > 215 UNIX Type: L8
+  < SYST
+  > 215 UNIX Type: L8
+  < SYST
+  > 215 UNIX Type: L8
+  < PWD
+  > 257 "/" is the current directory
+  < PWD
+  > 257 "/" is the current directory
+  < PWD
+  > 257 "/" is the current directory
+  < CWD /ph-selftest-ftps-2410/big.bin
+  > 550 No such directory
+  < CWD /ph-selftest-ftps-2410/notes.txt
+  > 550 No such directory
+  < CWD /ph-selftest-ftps-2410/Photos/cat.txt
+  > 550 No such directory
+  < SIZE /ph-selftest-ftps-2410/notes.txt
+  > 550 No such file
+  < SIZE /ph-selftest-ftps-2410/big.bin
+  > 550 No such file
+  < SIZE /ph-selftest-ftps-2410/Photos/cat.txt
+  > 550 No such file
+  < SIZE /ph-selftest-ftps-2410/big.bin
+  > 550 No such file
+  < SIZE /ph-selftest-ftps-2410/notes.txt
+  > 550 No such file
+  < SIZE /ph-selftest-ftps-2410/Photos/cat.txt
+  > 550 No such file
+  < SIZE /ph-selftest-ftps-2410/big.bin
+  < SIZE /ph-selftest-ftps-2410/notes.txt
+  > 550 No such file
+  < SIZE /ph-selftest-ftps-2410/Photos/cat.txt
+  > 550 No such file
+  > 550 No such file
+  < TYPE I
+  > 200 OK
+  < TYPE I
+  > 200 OK
+  < TYPE I
+  > 200 OK
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49242|)
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49243|)
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49244|)
+  < STOR /ph-selftest-ftps-2410/notes.txt
+  > 150 Ok to send data
+  < STOR /ph-selftest-ftps-2410/Photos/cat.txt
+  > 150 Ok to send data
+  < STOR /ph-selftest-ftps-2410/big.bin
+  > 150 Ok to send data
+  > 226 Transfer complete
+  > 226 Transfer complete
+  > 226 Transfer complete
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49248|)
+  < MLSD /ph-selftest-ftps-2410
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49250|)
+  < MLSD /ph-selftest-ftps-2410
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49252|)
+  < MLSD /ph-selftest-ftps-2410/Photos
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < CWD /ph-selftest-ftps-2410/Photos/cat.txt
+  < CWD /ph-selftest-ftps-2410/big.bin
+  > 550 No such directory
+  > 550 No such directory
+  < SIZE /ph-selftest-ftps-2410/Photos/cat.txt
+  > 213 4
+  < SIZE /ph-selftest-ftps-2410/big.bin
+  > 213 3145728
+  < SIZE /ph-selftest-ftps-2410/big.bin
+  < SIZE /ph-selftest-ftps-2410/Photos/cat.txt
+  > 213 4
+  > 213 3145728
+  < EPSV
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49255|)
+  > 229 Entering Extended Passive Mode (|||49254|)
+  < RETR /ph-selftest-ftps-2410/big.bin
+  > 150 Opening data connection
+  < RETR /ph-selftest-ftps-2410/Photos/cat.txt
+  > 150 Opening data connection
+  > 226 Transfer complete
+  > 226 Transfer complete
+  < CWD /ph-selftest-ftps-2410/big.bin
+  > 550 No such directory
+  < SIZE /ph-selftest-ftps-2410/big.bin
+  > 213 3145728
+  < SIZE /ph-selftest-ftps-2410/big.bin
+  > 213 3145728
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49258|)
+  < REST 1048576
+  > 350 Restarting at 1048576
+  < RETR /ph-selftest-ftps-2410/big.bin
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < RNFR /ph-selftest-ftps-2410/notes.txt
+  > 350 Ready for RNTO
+  < RNTO /ph-selftest-ftps-2410/renamed.bin
+  > 250 Renamed
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49260|)
+  < MLSD /ph-selftest-ftps-2410
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49262|)
+  < MLSD /
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49264|)
+  < MLSD /ph-selftest-ftps-2410
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49266|)
+  < MLSD /ph-selftest-ftps-2410/Photos
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < DELE /ph-selftest-ftps-2410/Photos/cat.txt
+  > 250 Deleted
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49268|)
+  < MLSD /ph-selftest-ftps-2410/Photos
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < RMD /ph-selftest-ftps-2410/Photos
+  > 250 Removed
+  < DELE /ph-selftest-ftps-2410/big.bin
+  > 250 Deleted
+  < DELE /ph-selftest-ftps-2410/renamed.bin
+  > 250 Deleted
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49270|)
+  < MLSD /ph-selftest-ftps-2410
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < RMD /ph-selftest-ftps-2410
+  > 250 Removed
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49272|)
+  < MLSD /
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < QUIT
+  > 221 Bye
+  < QUIT
+  > 221 Bye
+  < QUIT
+  > 221 Bye
+  < QUIT
+  > 221 Bye
+connection from 127.0.0.1:49274
+  > 220 PortHawk test server ready
+  < USER sdtest
+  > 331 Password required
+  < PASS ****
+  > 230 Logged in
+  < FEAT
+  < OPTS UTF8 ON
+  > 200 OK
+  < SYST
+  > 215 UNIX Type: L8
+  < PWD
+  > 257 "/" is the current directory
+  < TYPE I
+  > 200 OK
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49275|)
+  < MLSD /
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < MKD /ph-selftest-ftp-2410
+  > 257 "/ph-selftest-ftp-2410" created
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49277|)
+  < MLSD /ph-selftest-ftp-2410
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < CWD /ph-selftest-ftp-2410/Photos
+  > 550 No such directory
+  < SIZE /ph-selftest-ftp-2410/Photos
+  > 550 No such file
+  < SIZE /ph-selftest-ftp-2410/Photos
+  > 550 No such file
+  < MKD /ph-selftest-ftp-2410/Photos
+  > 257 "/ph-selftest-ftp-2410/Photos" created
+connection from 127.0.0.1:49279
+  > 220 PortHawk test server ready
+connection from 127.0.0.1:49280
+  > 220 PortHawk test server ready
+connection from 127.0.0.1:49281
+  > 220 PortHawk test server ready
+  < USER sdtest
+  > 331 Password required
+  < USER sdtest
+  > 331 Password required
+  < USER sdtest
+  > 331 Password required
+  < PASS ****
+  > 230 Logged in
+  < PASS ****
+  > 230 Logged in
+  < PASS ****
+  > 230 Logged in
+  < FEAT
+  < FEAT
+  < FEAT
+  < OPTS UTF8 ON
+  > 200 OK
+  < OPTS UTF8 ON
+  > 200 OK
+  < OPTS UTF8 ON
+  > 200 OK
+  < SYST
+  > 215 UNIX Type: L8
+  < SYST
+  > 215 UNIX Type: L8
+  < PWD
+  > 257 "/" is the current directory
+  < SYST
+  > 215 UNIX Type: L8
+  < PWD
+  > 257 "/" is the current directory
+  < PWD
+  > 257 "/" is the current directory
+  < CWD /ph-selftest-ftp-2410/notes.txt
+  > 550 No such directory
+  < CWD /ph-selftest-ftp-2410/big.bin
+  > 550 No such directory
+  < CWD /ph-selftest-ftp-2410/Photos/cat.txt
+  > 550 No such directory
+  < SIZE /ph-selftest-ftp-2410/notes.txt
+  > 550 No such file
+  < SIZE /ph-selftest-ftp-2410/big.bin
+  > 550 No such file
+  < SIZE /ph-selftest-ftp-2410/Photos/cat.txt
+  > 550 No such file
+  < SIZE /ph-selftest-ftp-2410/notes.txt
+  > 550 No such file
+  < SIZE /ph-selftest-ftp-2410/big.bin
+  > 550 No such file
+  < SIZE /ph-selftest-ftp-2410/Photos/cat.txt
+  > 550 No such file
+  < SIZE /ph-selftest-ftp-2410/notes.txt
+  > 550 No such file
+  < SIZE /ph-selftest-ftp-2410/big.bin
+  > 550 No such file
+  < SIZE /ph-selftest-ftp-2410/Photos/cat.txt
+  > 550 No such file
+  < TYPE I
+  > 200 OK
+  < TYPE I
+  > 200 OK
+  < TYPE I
+  > 200 OK
+  < EPSV
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49282|)
+  > 229 Entering Extended Passive Mode (|||49283|)
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49284|)
+  < STOR /ph-selftest-ftp-2410/Photos/cat.txt
+  < STOR /ph-selftest-ftp-2410/notes.txt
+  < STOR /ph-selftest-ftp-2410/big.bin
+  > 150 Ok to send data
+  > 150 Ok to send data
+  > 150 Ok to send data
+  > 226 Transfer complete
+  > 226 Transfer complete
+  > 226 Transfer complete
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49288|)
+  < MLSD /ph-selftest-ftp-2410
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49290|)
+  < MLSD /ph-selftest-ftp-2410/Photos
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < CWD /ph-selftest-ftp-2410/big.bin
+  > 550 No such directory
+  < CWD /ph-selftest-ftp-2410/Photos/cat.txt
+  > 550 No such directory
+  < SIZE /ph-selftest-ftp-2410/Photos/cat.txt
+  > 213 4
+  < SIZE /ph-selftest-ftp-2410/big.bin
+  > 213 3145728
+  < SIZE /ph-selftest-ftp-2410/big.bin
+  > 213 3145728
+  < SIZE /ph-selftest-ftp-2410/Photos/cat.txt
+  > 213 4
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49292|)
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49293|)
+  < RETR /ph-selftest-ftp-2410/big.bin
+  > 150 Opening data connection
+  < RETR /ph-selftest-ftp-2410/Photos/cat.txt
+  > 150 Opening data connection
+  > 226 Transfer complete
+  > 226 Transfer complete
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49296|)
+  < CWD /ph-selftest-ftp-2410/big.bin
+  > 550 No such directory
+  < SIZE /ph-selftest-ftp-2410/big.bin
+  > 213 3145728
+  < MLSD /ph-selftest-ftp-2410
+  > 150 Opening data connection
+  < SIZE /ph-selftest-ftp-2410/big.bin
+  > 213 3145728
+  > 226 Transfer complete
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49298|)
+  < REST 1048576
+  > 350 Restarting at 1048576
+  < RETR /ph-selftest-ftp-2410/big.bin
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < RNFR /ph-selftest-ftp-2410/notes.txt
+  > 350 Ready for RNTO
+  < RNTO /ph-selftest-ftp-2410/renamed.bin
+  > 250 Renamed
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49300|)
+  < MLSD /ph-selftest-ftp-2410
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49302|)
+  < MLSD /
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49304|)
+  < MLSD /ph-selftest-ftp-2410
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49306|)
+  < MLSD /ph-selftest-ftp-2410/Photos
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < DELE /ph-selftest-ftp-2410/Photos/cat.txt
+  > 250 Deleted
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49308|)
+  < MLSD /ph-selftest-ftp-2410/Photos
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < RMD /ph-selftest-ftp-2410/Photos
+  > 250 Removed
+  < DELE /ph-selftest-ftp-2410/big.bin
+  > 250 Deleted
+  < DELE /ph-selftest-ftp-2410/renamed.bin
+  > 250 Deleted
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49310|)
+  < MLSD /ph-selftest-ftp-2410
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < RMD /ph-selftest-ftp-2410
+  > 250 Removed
+  < EPSV
+  > 229 Entering Extended Passive Mode (|||49312|)
+  < MLSD /
+  > 150 Opening data connection
+  > 226 Transfer complete
+  < QUIT
+  > 221 Bye
+  < QUIT
+  > 221 Bye
+  < QUIT
+  > 221 Bye
+  < QUIT
+  > 221 Bye
