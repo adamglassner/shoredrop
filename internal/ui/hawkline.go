@@ -263,14 +263,6 @@ func (m *MainWindow) paintHawkline(c *Canvas) {
 			r := m.rQC
 			c.FillRound(r, c.S(14), p.Surface)
 			c.StrokeRound(r, c.S(14), p.Border, 1)
-			lab := func(tb *TextBox, s string) {
-				lw := w.F.Label.Measure(s) + S(10)
-				c.Text(s, w.F.Label, p.Text, Rect{tb.R.X - lw, r.Y, lw, r.H}, AlignLeft)
-			}
-			lab(m.qcHost, "Host")
-			lab(m.qcUser, "Username")
-			lab(m.qcPass, "Password")
-			lab(m.qcPort, "Port")
 		}
 		m.local.paint(c)
 		m.remote.paint(c)

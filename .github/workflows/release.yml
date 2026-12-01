@@ -63,8 +63,9 @@ jobs:
           $data = Join-Path $env:APPDATA 'PortHawk'
           New-Item -ItemType Directory -Force $data | Out-Null
           $summary = "## Windows smoke test`n"
-          foreach ($combo in 'hawkline-dark', 'hawkline-light', 'classic-light') {
-            $iface, $theme = $combo -split '-'
+          foreach ($combo in 'hawkline-dark-files', 'hawkline-light-files', 'hawkline-light-transfers', 'hawkline-dark-log', 'classic-light-files') {
+            $iface, $theme, $page = $combo -split '-'
+            $env:PORTHAWK_PAGE = $page
             @{ theme = $theme; interface = $iface } | ConvertTo-Json | Set-Content (Join-Path $data 'settings.json')
             $p = Start-Process build/PortHawk.exe -PassThru
             Start-Sleep -Seconds 10
@@ -191,8 +192,9 @@ jobs:
           data="$HOME/Library/Application Support/PortHawk"
           mkdir -p "$data"
           echo "## macOS smoke test" >> "$GITHUB_STEP_SUMMARY"
-          for combo in hawkline-dark hawkline-light classic-light; do
-            iface=${combo%-*}; theme=${combo#*-}
+          for combo in hawkline-dark-files hawkline-light-log classic-light-files; do
+            IFS=- read -r iface theme page <<< "$combo"
+            export PORTHAWK_PAGE=$page
             printf '{"theme":"%s","interface":"%s"}' "$theme" "$iface" > "$data/settings.json"
             build/mac/PortHawk.app/Contents/MacOS/PortHawk > "screenshots/mac-$combo.log" 2>&1 &
             pid=$!

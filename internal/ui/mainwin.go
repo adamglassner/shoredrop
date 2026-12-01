@@ -236,7 +236,7 @@ func newMainWindow(a *App, s *core.Settings) *MainWindow {
 	m.qcHost = NewTextBox(w, "host or IP address")
 	m.qcUser = NewTextBox(w, "username")
 	m.qcPass = NewPasswordBox(w, "password")
-	m.qcPort = NewTextBox(w, "")
+	m.qcPort = NewTextBox(w, "port")
 	m.qcHost.SetText(s.LastHost)
 	m.qcUser.SetText(s.LastUser)
 	if s.LastPort > 0 {
@@ -368,6 +368,13 @@ func newMainWindow(a *App, s *core.Settings) *MainWindow {
 	m.local.navigate(startDir, true, navUser)
 	m.remote.showDisconnected()
 	m.keepTimer = w.SetTimer(30*time.Second, m.keepAlive)
+	// PORTHAWK_PAGE opens a Hawkline page at startup (used by the CI screenshots)
+	switch os.Getenv("PORTHAWK_PAGE") {
+	case "transfers":
+		m.page = pageTransfers
+	case "log":
+		m.page = pageLog
+	}
 	return m
 }
 
@@ -511,8 +518,19 @@ func (m *MainWindow) layoutQC() {
 	if showQC {
 		x := r.X + S(14)
 		lab := func(s string) int { return w.F.Label.Measure(s) + S(10) }
+		hawk := m.hawkline()
+		if hawk {
+			// Hawkline: placeholders instead of labels, and saved sites are
+			// in the sidebar, so the row fits next to it
+			lab = func(string) int { return 0 }
+			x -= S(2)
+		}
+		m.qcSites.Show(!hawk)
 		right := r.X + r.W - S(12)
 		sitesW := m.qcSites.PreferredWidth()
+		if hawk {
+			sitesW = -S(12)
+		}
 		connW := m.qcConnect.PreferredWidth() + S(6)
 		protoW := m.qcProto.PreferredWidth()
 		syncW := 0
@@ -531,6 +549,9 @@ func (m *MainWindow) layoutQC() {
 		place("Username", m.qcUser, userW)
 		place("Password", m.qcPass, passW)
 		place("Port", m.qcPort, portW)
+		if hawk {
+			x -= S(2)
+		}
 		m.qcProto.SetBounds(Rect{x, fy + S(3), protoW, fh - S(6)})
 		x += protoW + S(12)
 		m.qcConnect.SetBounds(Rect{x, fy, connW, fh})
